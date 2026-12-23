@@ -1,0 +1,98 @@
+[
+  {
+    "pattern": "\\b[Yy]esterday I go\\b",
+    "fix": "Yesterday I went",
+    "rule": "Use 'went' for a finished trip in the past.",
+    "exercise": "Yesterday I ___ to the office. (go)"
+  },
+  {
+    "pattern": "\\bI didn't went\\b",
+    "fix": "I didn't go",
+    "rule": "After did or didn't, always use the base verb.",
+    "exercise": "Correct this sentence: I didn't went."
+  },
+  {
+    "pattern": "\\bI didn't bought\\b",
+    "fix": "I didn't buy",
+    "rule": "Did already carries the past tense; keep the main verb in base form.",
+    "exercise": "Correct this sentence: I didn't bought."
+  },
+  {
+    "pattern": "\\bI would sent\\b",
+    "fix": "I would send",
+    "rule": "Use a base verb after would.",
+    "exercise": "Correct this sentence: I would sent."
+  },
+  {
+    "pattern": "\\bIf I have more time, I would\\b",
+    "fix": "If I had more time, I would",
+    "rule": "For an imaginary present (2nd conditional), use if + past simple and would + base verb.",
+    "exercise": "Complete: If I ___ more time, I would..."
+  },
+  {
+    "pattern": "\\btoo much difficult\\b",
+    "fix": "too difficult",
+    "rule": "Use 'too' before adjectives. 'Too much' modifies uncountable nouns.",
+    "exercise": "Correct this phrase: too much difficult."
+  },
+  {
+    "pattern": "\\bused to went\\b",
+    "fix": "used to go",
+    "rule": "Use a base verb after 'used to'.",
+    "exercise": "Correct this phrase: used to went."
+  },
+  {
+    "pattern": "\\bI am agree\\b",
+    "fix": "I agree",
+    "rule": "Agree is already a verb—no 'am' needed.",
+    "exercise": "Correct this sentence: I am agree."
+  },
+  {
+    "pattern": "\\bI have went\\b",
+    "fix": "I have gone",
+    "rule": "Use the past participle ('gone' or 'been') after have/has.",
+    "exercise": "Correct this sentence: I have went."
+  },
+  {
+    "pattern": "\\bI look forward to meet\\b",
+    "fix": "I look forward to meeting",
+    "rule": "'To' is a preposition here, so follow it with the -ing form.",
+    "exercise": "Correct this sentence: I look forward to meet you."
+  },
+  {
+    "pattern": "\\b[Hh]e go\\b",
+    "fix": "he goes",
+    "rule": "Add -es to 'go' with he/she/it in the present simple.",
+    "exercise": "Correct this: he go every day."
+  },
+  {
+    "pattern": "\\b[Ss]he don't\\b",
+    "fix": "she doesn't",
+    "rule": "Use 'doesn't' with he/she/it in the negative.",
+    "exercise": "Correct this: she don't like coffee."
+  },
+  {
+    "pattern": "\\bmore better\\b",
+    "fix": "better",
+    "rule": "'Better' is already comparative—do not add 'more'.",
+    "exercise": "Correct this phrase: more better."
+  },
+  {
+    "pattern": "\\bdepend of\\b",
+    "fix": "depend on",
+    "rule": "The verb 'depend' takes the preposition 'on'.",
+    "exercise": "Correct this phrase: depend of."
+  },
+  {
+    "pattern": "\\bDid you used to\\b",
+    "fix": "Did you use to",
+    "rule": "Drop the -d in questions with 'did': Did you use to...?",
+    "exercise": "Correct this question: Did you used to live here?"
+  },
+  {
+    "pattern": "\\bprefer ([a-z]+ing) than\\b",
+    "fix": "prefer $1 to",
+    "rule": "Use 'to' (not 'than') between two -ing activities after 'prefer'.",
+    "exercise": "Complete: I prefer walking ___ driving."
+  }
+]

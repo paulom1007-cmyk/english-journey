@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ch1",
+    "number": 1,
+    "title": "The Locked Room",
+    "audioFile": "content/audio/ch1.mp3",
+    "text": "On my way to the community centre last Saturday, I got a message from my friend Maya. She was running late, and she needed a favour. Could I open the room for the English conversation club? I said yes straight away. Then I found out that the key was still in her coat pocket. There were already six people waiting outside, including a man who had travelled for nearly an hour to get there. Across the road, I noticed an empty table in a small café. I had an idea.",
+    "glossary": [
+      { "term": "running late", "meaning": "being delayed / arriving later than planned", "example": "Sorry, I'm running late because of traffic." },
+      { "term": "straight away", "meaning": "immediately, without waiting", "example": "I replied to her message straight away." },
+      { "term": "found out", "meaning": "discovered a fact or piece of information", "example": "We found out that the room was locked." }
+    ],
+    "questions": [
+      {
+        "prompt": "Why couldn't the narrator open the community centre room?",
+        "options": ["The room was closed for repairs", "Maya still had the key in her coat pocket", "Nobody showed up"],
+        "answer": 1
+      },
+      {
+        "prompt": "How many people were already waiting outside?",
+        "options": ["Four", "Six", "Ten"],
+        "answer": 1
+      }
+    ],
+    "prompt": "What would you do if you arrived to host a meeting and discovered the room was locked?"
+  },
+  {
+    "id": "ch2",
+    "number": 2,
+    "title": "The Table by the Window",
+    "audioFile": "content/audio/ch2.mp3",
+    "text": "I went into the café and asked if we could use the table by the window. The owner looked at the clock. She was expecting a large group at eleven, but we could stay until then. That gave us forty minutes. I managed to get everyone seated, but nobody said a word. So I took a train ticket out of my pocket and told them about the time I got on the wrong train. Then I asked each person to pick an object and tell us a story.",
+    "glossary": [
+      { "term": "managed to", "meaning": "succeeded in doing something slightly difficult", "example": "I managed to get everyone seated in time." },
+      { "term": "got on the wrong train", "meaning": "boarded the incorrect train by mistake", "example": "Once I got on the wrong train and ended up in another town." },
+      { "term": "pick an object", "meaning": "choose one item", "example": "Pick an object from your bag and tell a short story about it." }
+    ],
+    "questions": [
+      {
+        "prompt": "How long could the group stay at the café table?",
+        "options": ["Twenty minutes", "Forty minutes", "Two hours"],
+        "answer": 1
+      },
+      {
+        "prompt": "How did the narrator break the silence?",
+        "options": ["By ordering coffee for everyone", "By telling a story about a train ticket", "By reading a grammar book"],
+        "answer": 1
+      }
+    ],
+    "prompt": "Pick one object near you right now and tell a 30-second story about it."
+  },
+  {
+    "id": "ch3",
+    "number": 3,
+    "title": "The Old Photograph",
+    "audioFile": "content/audio/ch3.mp3",
+    "text": "When it was my turn, I showed the group an old photograph of my grandmother. She used to teach maths in a village in India. I told them that I wanted to teach too, but I was worried about making mistakes in English. The man next to me smiled and said, \"You just taught me how to start a conversation.\" By the time Maya arrived, we were all laughing. We had to leave the café, but nobody wanted to stop talking. So we walked back together.",
+    "glossary": [
+      { "term": "used to teach", "meaning": "taught regularly in the past, but not anymore", "example": "She used to teach maths in a village." },
+      { "term": "worried about making mistakes", "meaning": "anxious about saying something wrong", "example": "Many learners feel worried about making mistakes." },
+      { "term": "By the time", "meaning": "when a particular event finally happened", "example": "By the time Maya arrived, everyone was laughing." }
+    ],
+    "questions": [
+      {
+        "prompt": "What did the narrator's grandmother use to teach?",
+        "options": ["English", "Maths", "History"],
+        "answer": 1
+      },
+      {
+        "prompt": "What was happening by the time Maya arrived?",
+        "options": ["Everyone had left", "Everyone was laughing and talking", "The café was closed"],
+        "answer": 1
+      }
+    ],
+    "prompt": "Have you ever felt worried about making mistakes in English? What helped you keep speaking?"
+  },
+  {
+    "id": "ch4",
+    "number": 4,
+    "title": "A New Way to Meet",
+    "audioFile": "content/audio/ch4.mp3",
+    "text": "I've been thinking about that morning ever since. At first I thought the club needed a quiet room and a perfect lesson plan. Now I think people need a reason to speak and someone who really listens. I've decided to change the way we run our meetings. Instead of choosing a topic for everyone, we'll ask people to bring something that matters to them. I'm looking forward to finding out what they choose. If you were coming along next week, what would you bring, and why?",
+    "glossary": [
+      { "term": "ever since", "meaning": "continuously from that time until now", "example": "I've been thinking about that morning ever since." },
+      { "term": "looking forward to finding out", "meaning": "feeling excited about discovering something in the future", "example": "I'm looking forward to finding out what they bring." },
+      { "term": "coming along", "meaning": "joining or attending an event with others", "example": "Are you coming along to the meetup next week?" }
+    ],
+    "questions": [
+      {
+        "prompt": "What does the narrator now think people really need to speak?",
+        "options": ["A perfect lesson plan", "A reason to speak and someone who listens", "A larger classroom"],
+        "answer": 1
+      },
+      {
+        "prompt": "How will future club meetings work?",
+        "options": ["People will bring something that matters to them", "The host will assign grammar worksheets", "Meetings will move online"],
+        "answer": 0
+      }
+    ],
+    "prompt": "If you were coming along to the conversation club next week, what object would you bring and why?"
+  }
+]

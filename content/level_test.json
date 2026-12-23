@@ -1,0 +1,107 @@
+[
+  {
+    "id": "lt01",
+    "cefr": "A1",
+    "prompt": "Hello! My name ___ Lucas and I am from Brazil.",
+    "options": ["am", "is", "are"],
+    "answer": 1
+  },
+  {
+    "id": "lt02",
+    "cefr": "A1",
+    "prompt": "___ there a pharmacy near the train station?",
+    "options": ["Is", "Are", "Be"],
+    "answer": 0
+  },
+  {
+    "id": "lt03",
+    "cefr": "A1",
+    "prompt": "I usually ___ coffee at seven in the morning.",
+    "options": ["drinking", "drinks", "drink"],
+    "answer": 2
+  },
+  {
+    "id": "lt04",
+    "cefr": "A1",
+    "prompt": "Excuse me, how ___ is this sandwich?",
+    "options": ["many", "much", "often"],
+    "answer": 1
+  },
+  {
+    "id": "lt05",
+    "cefr": "A1",
+    "prompt": "Yesterday I ___ to the supermarket after work.",
+    "options": ["go", "went", "gone"],
+    "answer": 1
+  },
+  {
+    "id": "lt06",
+    "cefr": "A2",
+    "prompt": "___ your colleague receive the email link yesterday?",
+    "options": ["Did", "Does", "Was"],
+    "answer": 0
+  },
+  {
+    "id": "lt07",
+    "cefr": "A2",
+    "prompt": "How long ___ it take to get to the airport by metro?",
+    "options": ["is", "does", "has"],
+    "answer": 1
+  },
+  {
+    "id": "lt08",
+    "cefr": "A2",
+    "prompt": "How about ___ at six-thirty instead?",
+    "options": ["meet", "to meet", "meeting"],
+    "answer": 2
+  },
+  {
+    "id": "lt09",
+    "cefr": "A2",
+    "prompt": "Have you ever ___ a tourist find their way?",
+    "options": ["help", "helped", "helping"],
+    "answer": 1
+  },
+  {
+    "id": "lt10",
+    "cefr": "A2",
+    "prompt": "I found a blue umbrella. ___ umbrella has a wooden handle.",
+    "options": ["A", "An", "The"],
+    "answer": 2
+  },
+  {
+    "id": "lt11",
+    "cefr": "B1",
+    "prompt": "Entry is free today, so you ___ buy a ticket.",
+    "options": ["mustn't", "don't have to", "can't"],
+    "answer": 1
+  },
+  {
+    "id": "lt12",
+    "cefr": "B1",
+    "prompt": "If I ___ closer to the sea, I would walk there every weekend.",
+    "options": ["live", "lived", "would live"],
+    "answer": 1
+  },
+  {
+    "id": "lt13",
+    "cefr": "B1",
+    "prompt": "Today's design review has ___ moved to the third-floor studio.",
+    "options": ["be", "being", "been"],
+    "answer": 2
+  },
+  {
+    "id": "lt14",
+    "cefr": "B1",
+    "prompt": "She wanted to know where the pickup counter ___.",
+    "options": ["was", "was it", "is it"],
+    "answer": 0
+  },
+  {
+    "id": "lt15",
+    "cefr": "B1",
+    "prompt": "If I had seen your message, I ___ brought the spare charger.",
+    "options": ["would", "had", "would have"],
+    "answer": 2
+  }
+]

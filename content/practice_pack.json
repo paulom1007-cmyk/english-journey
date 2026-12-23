@@ -1,0 +1,842 @@
+[
+  {
+    "id": "u01",
+    "code": "01",
+    "title": "Daily Routines vs. Today",
+    "topic": "Present Simple & Present Continuous",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "86e817e4",
+    "script": "Hi, I'm Hannah. I normally work from my home office on Tuesdays and make pasta for lunch. This week, though, my internet is being repaired, so I'm working from a quiet café near the park and trying their soup.",
+    "audioFile": "content/audio/u01.mp3",
+    "listeningQuestion": "Why is Hannah working from a café this week?",
+    "listeningOptions": [
+      "Her home internet is being repaired",
+      "She met a friend at the park",
+      "Her office is closed for holidays"
+    ],
+    "listeningAnswer": 0,
+    "fillPrompt": "I normally work from home, but today I ___ from a café.",
+    "fillAnswer": "am working",
+    "fillChoices": [
+      "am working",
+      "work",
+      "worked"
+    ],
+    "grammarRule": "Use the Present Simple for regular routines and habits. Use the Present Continuous (am/is/are + -ing) for temporary actions happening around now.",
+    "speakingStarter": "Normally I ..., but this week I'm ...",
+    "speakingPrompt": "Compare your usual Tuesday routine with something temporary you are doing this week."
+  },
+  {
+    "id": "u02",
+    "code": "02",
+    "title": "Weekend Plans & Arrangements",
+    "topic": "Future Arrangements (Present Continuous)",
+    "level": "Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "Hey Sam, just confirming our weekend schedule. The train tickets are already booked, so we're leaving at eight on Saturday morning. My sister is meeting us at the station, and we're having lunch near the museum.",
+    "audioFile": "content/audio/u02.mp3",
+    "listeningQuestion": "Who is meeting them at the station?",
+    "listeningOptions": [
+      "Sam's brother",
+      "The speaker's sister",
+      "A museum guide"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "The tickets are booked. We ___ at eight tomorrow morning.",
+    "fillAnswer": "are leaving",
+    "fillChoices": [
+      "are leaving",
+      "leave",
+      "left"
+    ],
+    "grammarRule": "Use Present Continuous (be + -ing) for fixed future arrangements when time, place, or tickets are already decided.",
+    "speakingStarter": "This weekend I'm meeting ... at ...",
+    "speakingPrompt": "Describe two fixed plans you have arranged for the next few days."
+  },
+  {
+    "id": "u03",
+    "code": "03",
+    "title": "Asking with Do, Does, and Did",
+    "topic": "Questions with Do / Does / Did",
+    "level": "Pre-Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "Quick check before the workshop starts. Do you need a printed handout, or do you prefer digital notes? Also, did your colleague receive the link yesterday? She usually checks her email early, so I want to be sure.",
+    "audioFile": "content/audio/u03.mp3",
+    "listeningQuestion": "What does the speaker want to check about the colleague?",
+    "listeningOptions": [
+      "If she received the link yesterday",
+      "If she printed the handouts",
+      "If she prefers digital notes"
+    ],
+    "listeningAnswer": 0,
+    "fillPrompt": "___ your colleague receive the email link yesterday?",
+    "fillAnswer": "Did",
+    "fillChoices": [
+      "Did",
+      "Does",
+      "Do"
+    ],
+    "grammarRule": "Use Do/Does for present simple questions (Does with he/she/it) and Did for past simple questions. Always keep the main verb in its base form.",
+    "speakingStarter": "Do you usually ...? Did you ... yesterday?",
+    "speakingPrompt": "Ask a friend one question about their daily habit and one question about yesterday."
+  },
+  {
+    "id": "u04",
+    "code": "04",
+    "title": "Experiences vs. Finished Time",
+    "topic": "Present Perfect vs. Past Simple",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "b28edae7",
+    "script": "I've visited Lisbon three times, and I love the food there. The first time I went was in 2019 for a design conference. Last summer I stayed near the river and walked everywhere.",
+    "audioFile": "content/audio/u04.mp3",
+    "listeningQuestion": "Why did the speaker go to Lisbon in 2019?",
+    "listeningOptions": [
+      "For a family wedding",
+      "For a design conference",
+      "For a summer holiday"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "I've been to Lisbon three times. Last summer I ___ near the river.",
+    "fillAnswer": "stayed",
+    "fillChoices": [
+      "stayed",
+      "have stayed",
+      "stay"
+    ],
+    "grammarRule": "Use Present Perfect (have/has + past participle) for life experiences without a specific time. Switch to Past Simple when you name a finished time (in 2019, last summer).",
+    "speakingStarter": "I've visited ... . The last time I went, I ...",
+    "speakingPrompt": "Talk about a city you have visited and give one specific detail from your last trip."
+  },
+  {
+    "id": "u05",
+    "code": "05",
+    "title": "How Long Have You Been Doing That?",
+    "topic": "Present Perfect Continuous (for / since)",
+    "level": "Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "I've been learning to bake sourdough bread since January. At first my loaves were completely flat, but I've been practising every Sunday for four months now, and yesterday's loaf finally came out crisp.",
+    "audioFile": "content/audio/u05.mp3",
+    "listeningQuestion": "When did the speaker start learning to bake sourdough?",
+    "listeningOptions": [
+      "Last Sunday",
+      "In January",
+      "Four years ago"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "I've been practising every Sunday ___ four months.",
+    "fillAnswer": "for",
+    "fillChoices": [
+      "for",
+      "since",
+      "during"
+    ],
+    "grammarRule": "Use Present Perfect Continuous (have/has been + -ing) for activities that started in the past and continue now. Use 'for' with a duration and 'since' with a starting point.",
+    "speakingStarter": "I've been learning ... since ... / for ...",
+    "speakingPrompt": "Tell someone about a hobby or skill you have been practising and how long."
+  },
+  {
+    "id": "u06",
+    "code": "06",
+    "title": "Comparing Ways to Travel",
+    "topic": "Comparatives & Superlatives",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "Taking the express train is much faster than driving during rush hour, and it's cheaper than parking downtown. Cycling is the healthiest option, though it's not very practical when it rains heavily.",
+    "audioFile": "content/audio/u06.mp3",
+    "listeningQuestion": "Which option does the speaker call the healthiest?",
+    "listeningOptions": [
+      "Driving",
+      "Taking the express train",
+      "Cycling"
+    ],
+    "listeningAnswer": 2,
+    "fillPrompt": "The express train is much ___ than driving in rush hour.",
+    "fillAnswer": "faster",
+    "fillChoices": [
+      "faster",
+      "more faster",
+      "fastest"
+    ],
+    "grammarRule": "Compare two things with -er or more + than (never both). Use the + -est or the most for the superlative in a group.",
+    "speakingStarter": "Going by ... is ... than ..., and ... is the most ...",
+    "speakingPrompt": "Compare two ways of getting around your city and say which is the best."
+  },
+  {
+    "id": "u07",
+    "code": "07",
+    "title": "Lost and Found",
+    "topic": "Articles (a / an / the)",
+    "level": "Pre-Intermediate",
+    "accent": "UK",
+    "voiceId": "09cf2371",
+    "script": "Excuse me, I found a blue umbrella under a table near the entrance. The umbrella has a wooden handle and a small silver tag. I left it with the receptionist at the front desk.",
+    "audioFile": "content/audio/u07.mp3",
+    "listeningQuestion": "Where did the speaker leave the umbrella?",
+    "listeningOptions": [
+      "Under the table",
+      "With the receptionist",
+      "By the entrance door"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "I found a blue umbrella. ___ umbrella has a wooden handle.",
+    "fillAnswer": "The",
+    "fillChoices": [
+      "The",
+      "A",
+      "An"
+    ],
+    "grammarRule": "Use a/an when mentioning a singular countable item for the first time. Use 'the' once the listener knows which specific item you mean.",
+    "speakingStarter": "I found a ... . The ... was ...",
+    "speakingPrompt": "Describe an item you found and explain where you left it."
+  },
+  {
+    "id": "u08",
+    "code": "08",
+    "title": "Rules vs. No Obligation",
+    "topic": "Mustn't vs. Don't Have To",
+    "level": "Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "Welcome to the gallery. Entry is free today, so you don't have to buy a ticket. You can take photos for personal use, but you mustn't use a flash because the light damages the paintings.",
+    "audioFile": "content/audio/u08.mp3",
+    "listeningQuestion": "Why is flash photography forbidden in the gallery?",
+    "listeningOptions": [
+      "It disturbs the guards",
+      "It damages the paintings",
+      "Photos require a paid ticket"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "Entry is free today, so you ___ buy a ticket.",
+    "fillAnswer": "don't have to",
+    "fillChoices": [
+      "don't have to",
+      "mustn't",
+      "can't"
+    ],
+    "grammarRule": "Don't have to means something is optional (not necessary). Mustn't means something is strictly forbidden.",
+    "speakingStarter": "Here you don't have to ..., but you mustn't ...",
+    "speakingPrompt": "Explain one optional thing and one strict rule at a library, gym, or museum."
+  },
+  {
+    "id": "u09",
+    "code": "09",
+    "title": "Abilities and Future Goals",
+    "topic": "Can / Could / Be Able To",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "I can follow technical meetings in English quite well now, and I've been able to write clear project summaries for a year. Next year, I'd like to be able to lead a client presentation without reading from notes.",
+    "audioFile": "content/audio/u09.mp3",
+    "listeningQuestion": "What does the speaker want to do next year?",
+    "listeningOptions": [
+      "Write project summaries",
+      "Lead a presentation without notes",
+      "Join a technical meeting"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "Next year, I'd like ___ lead a presentation without notes.",
+    "fillAnswer": "to be able to",
+    "fillChoices": [
+      "to be able to",
+      "can",
+      "could"
+    ],
+    "grammarRule": "Can has no infinitive or participle form. Use 'to be able to' after would like/want, and 'been able to' after have/has.",
+    "speakingStarter": "I can already ..., and I'd like to be able to ...",
+    "speakingPrompt": "Name one thing you can do well in English and one skill you want to build next."
+  },
+  {
+    "id": "u10",
+    "code": "10",
+    "title": "Too Late at the Station",
+    "topic": "Past Perfect",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "86e817e4",
+    "script": "By the time we reached platform four, the nine-fifteen train had already departed. Luckily, I had downloaded the rail app earlier, so we quickly booked seats on the next service.",
+    "audioFile": "content/audio/u10.mp3",
+    "listeningQuestion": "How did they book seats on the next train?",
+    "listeningOptions": [
+      "At the ticket window",
+      "On the rail app",
+      "By calling customer support"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "By the time we reached the platform, the train ___ already departed.",
+    "fillAnswer": "had",
+    "fillChoices": [
+      "had",
+      "has",
+      "was"
+    ],
+    "grammarRule": "Use Past Perfect (had + past participle) for an action that happened before another past action.",
+    "speakingStarter": "When I arrived, ... had already ...",
+    "speakingPrompt": "Describe a time you arrived somewhere late and what had already happened."
+  },
+  {
+    "id": "u11",
+    "code": "11",
+    "title": "Habits That Changed",
+    "topic": "Used To / Did You Use To",
+    "level": "Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "When I lived by the coast, I used to go swimming before breakfast almost every day. Did you use to wake up early when you were a student? Now I definitely prefer a slower morning.",
+    "audioFile": "content/audio/u11.mp3",
+    "listeningQuestion": "What did the speaker do before breakfast when living by the coast?",
+    "listeningOptions": [
+      "Went jogging",
+      "Went swimming",
+      "Read the news"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "Did you ___ wake up early when you were a student?",
+    "fillAnswer": "use to",
+    "fillChoices": [
+      "use to",
+      "used to",
+      "using to"
+    ],
+    "grammarRule": "Use 'used to + base verb' for past habits that are no longer true. In questions and negatives with 'did', drop the -d: 'Did you use to...?' / 'I didn't use to...'",
+    "speakingStarter": "I used to ..., but now I ...",
+    "speakingPrompt": "Share one habit you used to have five years ago that has changed."
+  },
+  {
+    "id": "u12",
+    "code": "12",
+    "title": "Schedule Update",
+    "topic": "Passive Voice",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "Good morning, everyone. Please note that today's design review has been moved from Room B to the third-floor studio. All the slides have already been uploaded to the shared folder.",
+    "audioFile": "content/audio/u12.mp3",
+    "listeningQuestion": "Where will today's design review take place?",
+    "listeningOptions": [
+      "In Room B",
+      "In the third-floor studio",
+      "Online only"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "Today's design review has ___ moved to the third-floor studio.",
+    "fillAnswer": "been",
+    "fillChoices": [
+      "been",
+      "being",
+      "be"
+    ],
+    "grammarRule": "Use the passive (be + past participle) when the action or object matters more than who did it. Present perfect passive uses has/have been + past participle.",
+    "speakingStarter": "The meeting has been moved to ...",
+    "speakingPrompt": "Give a short announcement about a meeting or event whose time or room has been changed."
+  },
+  {
+    "id": "u13",
+    "code": "13",
+    "title": "Where Could It Be?",
+    "topic": "Modals of Deduction (might / must / can't)",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "b28edae7",
+    "script": "Daniel isn't answering his phone, and his desk is completely clear. He can't be in the building because his car isn't in the garage. He must be on his way to the airport, or he might already be boarding.",
+    "audioFile": "content/audio/u13.mp3",
+    "listeningQuestion": "Why does the speaker think Daniel isn't in the building?",
+    "listeningOptions": [
+      "His phone is on his desk",
+      "His car isn't in the garage",
+      "He sent a text message"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "His car isn't in the garage, so he ___ be in the building.",
+    "fillAnswer": "can't",
+    "fillChoices": [
+      "can't",
+      "mustn't",
+      "might not to"
+    ],
+    "grammarRule": "Use 'must' when you are almost certain something is true, 'might/may' for possibility, and 'can't' when evidence proves it is impossible.",
+    "speakingStarter": "It might be ... / He must be ... because ...",
+    "speakingPrompt": "Give two logical guesses about why a friend hasn't replied to a message."
+  },
+  {
+    "id": "u14",
+    "code": "14",
+    "title": "Backup Plan for Tomorrow",
+    "topic": "First Conditional (If + present, will)",
+    "level": "Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "If the weather stays clear tomorrow, we'll hold the picnic in the botanical garden. If it starts raining before noon, we'll move everything to my apartment and order pizza instead.",
+    "audioFile": "content/audio/u14.mp3",
+    "listeningQuestion": "What will they do if it rains before noon?",
+    "listeningOptions": [
+      "Cancel the picnic",
+      "Move to the speaker's apartment",
+      "Go to a restaurant"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "If it starts raining before noon, we ___ move everything indoors.",
+    "fillAnswer": "will",
+    "fillChoices": [
+      "will",
+      "would",
+      "did"
+    ],
+    "grammarRule": "Use First Conditional (If + present simple, will + base verb) for real, likely future possibilities.",
+    "speakingStarter": "If ..., I'll ... . Otherwise, I'll ...",
+    "speakingPrompt": "Explain your backup plan if your train or bus is delayed tomorrow."
+  },
+  {
+    "id": "u15",
+    "code": "15",
+    "title": "Imagining a Different Life",
+    "topic": "Second Conditional (If + past, would)",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "If I had an extra hour every morning, I would walk to the bakery and read a chapter of a novel before work. If I lived closer to the sea, I'd probably spend every weekend outdoors.",
+    "audioFile": "content/audio/u15.mp3",
+    "listeningQuestion": "What would the speaker do with an extra hour in the morning?",
+    "listeningOptions": [
+      "Go to the gym",
+      "Walk to the bakery and read",
+      "Sleep longer"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "If I ___ closer to the sea, I would spend every weekend outdoors.",
+    "fillAnswer": "lived",
+    "fillChoices": [
+      "lived",
+      "live",
+      "would live"
+    ],
+    "grammarRule": "Use Second Conditional (If + past simple, would + base verb) for imaginary or unlikely present/future situations.",
+    "speakingStarter": "If I had ..., I would ...",
+    "speakingPrompt": "Say what you would do if you had two extra free hours every day."
+  },
+  {
+    "id": "u16",
+    "code": "16",
+    "title": "Strengths and Career Goals",
+    "topic": "Gerunds & Infinitives",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "09cf2371",
+    "script": "I really enjoy mentoring junior developers, and I'm good at breaking complex problems into simple steps. This year I've decided to focus on improving my public speaking skills.",
+    "audioFile": "content/audio/u16.mp3",
+    "listeningQuestion": "What has the speaker decided to focus on this year?",
+    "listeningOptions": [
+      "Learning a new coding language",
+      "Public speaking skills",
+      "Changing companies"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "I'm good at ___ complex problems into simple steps.",
+    "fillAnswer": "breaking",
+    "fillChoices": [
+      "breaking",
+      "break",
+      "to break"
+    ],
+    "grammarRule": "Use the -ing form (gerund) after prepositions (good at, interested in) and verbs like enjoy/avoid. Use 'to + verb' after decide/want/plan.",
+    "speakingStarter": "I'm good at ..., and I've decided to ...",
+    "speakingPrompt": "Mention one thing you are good at and one goal you have decided to pursue."
+  },
+  {
+    "id": "u17",
+    "code": "17",
+    "title": "Passing on a Message",
+    "topic": "Reported Questions",
+    "level": "Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "A customer called while you were out. She asked if the repair would be ready by Friday, and she also wanted to know where the pickup counter was. I told her we'd text her as soon as it's done.",
+    "audioFile": "content/audio/u17.mp3",
+    "listeningQuestion": "What did the customer ask about the pickup counter?",
+    "listeningOptions": [
+      "When it closed",
+      "Where it was",
+      "Who worked there"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "She wanted to know where the pickup counter ___.",
+    "fillAnswer": "was",
+    "fillChoices": [
+      "was",
+      "was it",
+      "is it"
+    ],
+    "grammarRule": "Reported questions use normal statement word order (subject + verb), with no do/does/did and no question mark. Use 'if' for yes/no questions.",
+    "speakingStarter": "Someone asked me if ... / where ...",
+    "speakingPrompt": "Report two questions that a friend or colleague recently asked you."
+  },
+  {
+    "id": "u18",
+    "code": "18",
+    "title": "Looking Back on a Missed Chance",
+    "topic": "Third Conditional (If + had, would have)",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "I'm so sorry I missed your call! If I had seen your message before leaving the house, I would have brought the spare charger for you. Next time, text me twice if it's urgent.",
+    "audioFile": "content/audio/u18.mp3",
+    "listeningQuestion": "What would the speaker have brought?",
+    "listeningOptions": [
+      "A laptop",
+      "A spare charger",
+      "House keys"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "If I had seen your message, I ___ brought the spare charger.",
+    "fillAnswer": "would have",
+    "fillChoices": [
+      "would have",
+      "would",
+      "had"
+    ],
+    "grammarRule": "Use Third Conditional (If + had + past participle, would have + past participle) to imagine a different past result.",
+    "speakingStarter": "If I had known ..., I would have ...",
+    "speakingPrompt": "Describe a small past mistake and what you would have done differently."
+  },
+  {
+    "id": "u19",
+    "code": "19",
+    "title": "Screen Time Balance",
+    "topic": "Quantifiers (a few / a little / too much / too many)",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "86e817e4",
+    "script": "I noticed I was spending too much time scrolling late at night and getting too many notifications during work. Now I only check messages a few times a day, and I have a little more quiet time to read.",
+    "audioFile": "content/audio/u19.mp3",
+    "listeningQuestion": "How often does the speaker check messages now?",
+    "listeningOptions": [
+      "Every ten minutes",
+      "A few times a day",
+      "Only at night"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "Now I only check messages ___ times a day.",
+    "fillAnswer": "a few",
+    "fillChoices": [
+      "a few",
+      "a little",
+      "much"
+    ],
+    "grammarRule": "Use 'a few' and 'too many' with countable plural nouns (messages, times). Use 'a little' and 'too much' with uncountable nouns (time, noise).",
+    "speakingStarter": "I spend too much ... and I only need a few ...",
+    "speakingPrompt": "Describe one habit where you want less distraction and more quiet time."
+  },
+  {
+    "id": "u20",
+    "code": "20",
+    "title": "Someone I Admire",
+    "topic": "Relative Clauses (who / which / where)",
+    "level": "Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "My piano teacher, who has been teaching for thirty years, always tells us to play slowly before playing fast. She runs a tiny studio in Bristol, which feels more like a cosy living room than a classroom.",
+    "audioFile": "content/audio/u20.mp3",
+    "listeningQuestion": "What advice does the piano teacher always give?",
+    "listeningOptions": [
+      "Practise for three hours",
+      "Play slowly before playing fast",
+      "Record every lesson"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "My piano teacher, ___ has been teaching for thirty years, is very patient.",
+    "fillAnswer": "who",
+    "fillChoices": [
+      "who",
+      "which",
+      "what"
+    ],
+    "grammarRule": "Use 'who' for people and 'which' for things. In non-defining clauses (extra information between commas), do not use 'that'.",
+    "speakingStarter": "A person I admire is ..., who ...",
+    "speakingPrompt": "Introduce a teacher, mentor, or friend using a relative clause with 'who'."
+  },
+  {
+    "id": "u21",
+    "code": "21",
+    "title": "Double-Checking Details",
+    "topic": "Question Tags",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "Let's double-check before we head out. You booked the table for seven, didn't you? And the restaurant isn't far from the subway, is it? Great, then we have plenty of time.",
+    "audioFile": "content/audio/u21.mp3",
+    "listeningQuestion": "What time is the restaurant table booked for?",
+    "listeningOptions": [
+      "Six o'clock",
+      "Seven o'clock",
+      "Eight o'clock"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "You booked the table for seven, ___ you?",
+    "fillAnswer": "didn't",
+    "fillChoices": [
+      "didn't",
+      "don't",
+      "aren't"
+    ],
+    "grammarRule": "A positive statement takes a negative question tag, and a negative statement takes a positive tag. Match the auxiliary to the tense.",
+    "speakingStarter": "You ..., didn't you? It isn't ..., is it?",
+    "speakingPrompt": "Confirm two details about an upcoming meeting or dinner using question tags."
+  },
+  {
+    "id": "u22",
+    "code": "22",
+    "title": "Asking a Polite Favour",
+    "topic": "Would You Mind + -ing",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "b28edae7",
+    "script": "Excuse me, my hands are full with these boxes. Would you mind holding the lift door for a second? Thank you so much! And do you mind if I press floor five?",
+    "audioFile": "content/audio/u22.mp3",
+    "listeningQuestion": "Why does the speaker need help?",
+    "listeningOptions": [
+      "The lift is broken",
+      "Their hands are full with boxes",
+      "They forgot their keycard"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "Would you mind ___ the lift door for a second?",
+    "fillAnswer": "holding",
+    "fillChoices": [
+      "holding",
+      "to hold",
+      "hold"
+    ],
+    "grammarRule": "Use 'Would you mind + verb-ing' to ask someone politely to do something. Use 'Do you mind if I + present' to ask permission.",
+    "speakingStarter": "Would you mind ...? Do you mind if I ...?",
+    "speakingPrompt": "Ask a neighbour or colleague for a small polite favour."
+  },
+  {
+    "id": "u23",
+    "code": "23",
+    "title": "Reacting to Good News",
+    "topic": "Short Echo Questions",
+    "level": "Pre-Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "Guess what? I'm moving to Edinburgh next month for a new role! — Are you really? That's wonderful news! Did you find a flat there already, or are you still looking?",
+    "audioFile": "content/audio/u23.mp3",
+    "listeningQuestion": "Why is the first speaker moving to Edinburgh?",
+    "listeningOptions": [
+      "To study at university",
+      "For a new job role",
+      "To be closer to family"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "I'm moving to Edinburgh next month. — ___ you really? That's great!",
+    "fillAnswer": "Are",
+    "fillChoices": [
+      "Are",
+      "Do",
+      "Have"
+    ],
+    "grammarRule": "Show interest by echoing the auxiliary verb (am/are/do/did/have) in a short question, then add a follow-up.",
+    "speakingStarter": "Are you? / Did you? That sounds ...",
+    "speakingPrompt": "React enthusiastically to a friend who says: 'I just started learning Japanese.'"
+  },
+  {
+    "id": "u24",
+    "code": "24",
+    "title": "Disagreeing Politely",
+    "topic": "Sharing Opinions",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "I see what you mean about keeping the homepage minimal, and I like the clean look. However, I think new visitors might need a clearer button at the top so they know where to start.",
+    "audioFile": "content/audio/u24.mp3",
+    "listeningQuestion": "What does the speaker suggest adding at the top of the homepage?",
+    "listeningOptions": [
+      "A video banner",
+      "A clearer button",
+      "A contact form"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "I see what you ___, but I think we need a clearer button.",
+    "fillAnswer": "mean",
+    "fillChoices": [
+      "mean",
+      "meaning",
+      "to mean"
+    ],
+    "grammarRule": "Acknowledge the other person's point first ('I see what you mean, ...') before introducing your own suggestion politely.",
+    "speakingStarter": "I see what you mean, but I think ...",
+    "speakingPrompt": "Politely disagree with a friend who wants to eat at a noisy place and suggest an alternative."
+  },
+  {
+    "id": "u25",
+    "code": "25",
+    "title": "Rescheduling a Meetup",
+    "topic": "Making Suggestions (How about / Why don't we)",
+    "level": "Pre-Intermediate",
+    "accent": "UK",
+    "voiceId": "09cf2371",
+    "script": "Hi Alex, my afternoon meeting is running over, so I won't make it by five. How about meeting at six-thirty instead? Or why don't we grab coffee tomorrow morning before work?",
+    "audioFile": "content/audio/u25.mp3",
+    "listeningQuestion": "Why can't the speaker make it at five?",
+    "listeningOptions": [
+      "They missed the bus",
+      "Their afternoon meeting is running over",
+      "They have a doctor's appointment"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "How about ___ at six-thirty instead?",
+    "fillAnswer": "meeting",
+    "fillChoices": [
+      "meeting",
+      "meet",
+      "to meet"
+    ],
+    "grammarRule": "Use 'How about + verb-ing' (or a noun) for suggestions. Use 'Why don't we + base verb' without 'to'.",
+    "speakingStarter": "How about ... instead? Or why don't we ...?",
+    "speakingPrompt": "Leave a short voice message rescheduling a coffee meetup and offer two alternatives."
+  },
+  {
+    "id": "u26",
+    "code": "26",
+    "title": "Comfort Food Habits",
+    "topic": "Adverbs of Frequency",
+    "level": "Pre-Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "When it's cold outside, my dad always makes lentil soup with toasted bread. I rarely cook big meals on weekdays, so I usually prepare something quick like stir-fried vegetables and rice.",
+    "audioFile": "content/audio/u26.mp3",
+    "listeningQuestion": "What does the speaker's dad make when it's cold?",
+    "listeningOptions": [
+      "Stir-fried vegetables",
+      "Lentil soup with toasted bread",
+      "Roast chicken"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "My dad always ___ lentil soup when it's cold.",
+    "fillAnswer": "makes",
+    "fillChoices": [
+      "makes",
+      "make",
+      "is make"
+    ],
+    "grammarRule": "Put frequency adverbs (always, usually, often, rarely) before main verbs, and after the verb 'be'. Don't forget the -s for he/she/it.",
+    "speakingStarter": "When it's cold, I usually ... . I rarely ...",
+    "speakingPrompt": "Talk about what you usually eat on busy weekdays versus relaxed weekends."
+  },
+  {
+    "id": "u27",
+    "code": "27",
+    "title": "Talking About Travel Time",
+    "topic": "How Long Does It Take?",
+    "level": "Pre-Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "How long does it take to get to the airport from your neighbourhood? By metro it takes about thirty-five minutes, which is super reliable. By taxi it can take over an hour if traffic is bad.",
+    "audioFile": "content/audio/u27.mp3",
+    "listeningQuestion": "How long does the airport trip take by metro?",
+    "listeningOptions": [
+      "About fifteen minutes",
+      "About thirty-five minutes",
+      "Over an hour"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "How long ___ it take to get to the airport by metro?",
+    "fillAnswer": "does",
+    "fillChoices": [
+      "does",
+      "is",
+      "has"
+    ],
+    "grammarRule": "Ask about duration with 'How long does it take (to...)?' and answer with 'It takes + time'.",
+    "speakingStarter": "It takes me about ... to get to ...",
+    "speakingPrompt": "Explain how long your usual commute or trip to the city centre takes."
+  },
+  {
+    "id": "u28",
+    "code": "28",
+    "title": "Preferences & Choices",
+    "topic": "Prefer ... to ... / Would Rather",
+    "level": "Intermediate",
+    "accent": "UK",
+    "voiceId": "86e817e4",
+    "script": "I prefer listening to podcasts to watching long videos when I'm walking. On rainy evenings, though, I'd rather stay in and read a mystery novel than go out to a crowded cinema.",
+    "audioFile": "content/audio/u28.mp3",
+    "listeningQuestion": "What does the speaker prefer while walking?",
+    "listeningOptions": [
+      "Watching videos",
+      "Listening to podcasts",
+      "Calling friends"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "I prefer listening to podcasts ___ watching long videos.",
+    "fillAnswer": "to",
+    "fillChoices": [
+      "to",
+      "than",
+      "for"
+    ],
+    "grammarRule": "Use 'prefer + -ing + to + -ing' (not 'than'). Use 'would rather + base verb + than + base verb'.",
+    "speakingStarter": "I prefer ... to ..., and on weekends I'd rather ... than ...",
+    "speakingPrompt": "Share two preferences about how you spend your free time."
+  },
+  {
+    "id": "u29",
+    "code": "29",
+    "title": "Memorable Experiences",
+    "topic": "Have You Ever ...?",
+    "level": "Pre-Intermediate",
+    "accent": "US",
+    "voiceId": "45bfbe7b",
+    "script": "Have you ever helped a tourist find their way in your city? Last month a couple asked me for directions to the old harbour, so I walked two blocks with them to make sure they caught the right tram.",
+    "audioFile": "content/audio/u29.mp3",
+    "listeningQuestion": "How did the speaker help the tourists?",
+    "listeningOptions": [
+      "Bought their tram tickets",
+      "Walked two blocks with them",
+      "Drew a map on paper"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "Have you ever ___ a tourist find their way?",
+    "fillAnswer": "helped",
+    "fillChoices": [
+      "helped",
+      "help",
+      "helping"
+    ],
+    "grammarRule": "Open a topic about life experience with 'Have you ever + past participle?', then switch to Past Simple for the story details.",
+    "speakingStarter": "Have you ever ...? Once, I ...",
+    "speakingPrompt": "Tell a short story about a time you helped a stranger or a stranger helped you."
+  },
+  {
+    "id": "u30",
+    "code": "30",
+    "title": "Everyday Phrasal Verbs",
+    "topic": "Common Phrasal Verbs (pick up, look up, run out of)",
+    "level": "Intermediate",
+    "accent": "IN",
+    "voiceId": "546a2868",
+    "script": "We've just run out of coffee beans, so I'll pick some up on my way back from the gym. If I forget the name of that roastery, I can look it up on my phone in two seconds.",
+    "audioFile": "content/audio/u30.mp3",
+    "listeningQuestion": "What have they run out of?",
+    "listeningOptions": [
+      "Milk",
+      "Coffee beans",
+      "Sugar"
+    ],
+    "listeningAnswer": 1,
+    "fillPrompt": "We've just ___ out of coffee beans, so I'll buy some later.",
+    "fillAnswer": "run",
+    "fillChoices": [
+      "run",
+      "ran",
+      "running"
+    ],
+    "grammarRule": "With separable phrasal verbs like 'pick up' and 'look up', pronouns (it/them/some) go in the middle: 'look it up', 'pick some up'.",
+    "speakingStarter": "When I run out of ..., I usually pick some up at ...",
+    "speakingPrompt": "Make two sentences using 'run out of', 'pick up', or 'look up'."
+  }
+]

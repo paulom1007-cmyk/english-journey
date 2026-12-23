@@ -1,0 +1,66 @@
+{
+  "name": "english-journey",
+  "version": "1.0.0",
+  "description": "Offline-first English study app with 30 original UK/US/IN audio units, FSRS 6 spaced repetition, Writing Lab, and Speaking Lab.",
+  "main": "electron/main.js",
+  "author": "English Journey Contributors",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:all": "electron-builder -mwl"
+  },
+  "dependencies": {
+    "ts-fsrs": "^5.2.3"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "org.englishjourney.desktop",
+    "productName": "English Journey",
+    "copyright": "Copyright © 2026 English Journey Contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "content/*.json",
+      "content/audio/*.mp3",
+      "package.json",
+      "node_modules/ts-fsrs/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "English Journey records temporary voice clips locally so you can listen back and self-assess your pronunciation. Recordings never leave your computer."
+      },
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

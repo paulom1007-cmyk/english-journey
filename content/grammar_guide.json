@@ -1,0 +1,197 @@
+[
+  {
+    "id": "g01",
+    "title": "Present Simple vs. Present Continuous",
+    "tags": ["routine", "habit", "temporary", "present"],
+    "summary": "Use Present Simple for habits, facts, and schedules. Use Present Continuous (am/is/are + -ing) for actions happening now or temporary situations.",
+    "examples": [
+      "I usually work from home on Tuesdays.",
+      "This week I'm working from a café because my internet is down."
+    ],
+    "watchOut": "State verbs like know, like, want, and believe are not normally used in continuous forms.",
+    "unitIds": ["u01", "u26"]
+  },
+  {
+    "id": "g02",
+    "title": "Questions with Do, Does, and Did",
+    "tags": ["do", "does", "did", "questions", "auxiliaries"],
+    "summary": "Use Do/Does for Present Simple questions (Does with he/she/it) and Did for Past Simple questions. Keep the main verb in its base form.",
+    "examples": [
+      "Do you prefer digital notes?",
+      "Does your colleague work remotely?",
+      "Did she receive the email link yesterday?"
+    ],
+    "watchOut": "Never add -s or -ed to the main verb after does/did (Say 'Did you go?', not 'Did you went?').",
+    "unitIds": ["u03", "u27"]
+  },
+  {
+    "id": "g03",
+    "title": "Future Arrangements (Present Continuous)",
+    "tags": ["future", "plans", "arrangements", "schedule"],
+    "summary": "Use Present Continuous with a future time expression when a plan is already fixed (tickets booked, people invited, time agreed).",
+    "examples": [
+      "We're leaving at eight on Saturday morning.",
+      "My sister is meeting us at the station."
+    ],
+    "watchOut": "Include a time phrase (tomorrow, at eight, next Friday) so the listener knows it refers to the future.",
+    "unitIds": ["u02", "u25"]
+  },
+  {
+    "id": "g04",
+    "title": "Present Perfect vs. Past Simple",
+    "tags": ["present perfect", "past simple", "experience", "ever"],
+    "summary": "Use Present Perfect (have/has + past participle) for life experiences or unfinished time. Switch to Past Simple when you name a finished time.",
+    "examples": [
+      "I've visited Lisbon three times.",
+      "Last summer I stayed near the river."
+    ],
+    "watchOut": "Do not use Present Perfect with finished past markers like yesterday, in 2019, or last week.",
+    "unitIds": ["u04", "u29"]
+  },
+  {
+    "id": "g05",
+    "title": "Present Perfect Continuous (for / since)",
+    "tags": ["for", "since", "duration", "ongoing"],
+    "summary": "Use have/has been + -ing for activities that started in the past and are still happening now. Use 'for' with a duration and 'since' with a starting point.",
+    "examples": [
+      "I've been learning to bake since January.",
+      "I've been practising every Sunday for four months."
+    ],
+    "watchOut": "Use 'for four months' (length of time), not 'since four months'.",
+    "unitIds": ["u05"]
+  },
+  {
+    "id": "g06",
+    "title": "Comparatives & Superlatives",
+    "tags": ["comparative", "superlative", "than", "more"],
+    "summary": "Compare two things with -er or more + than. Use the + -est or the most to compare one thing against a whole group.",
+    "examples": [
+      "The express train is faster than driving.",
+      "Cycling is the healthiest option."
+    ],
+    "watchOut": "Never double the comparative marker (Say 'faster' or 'better', never 'more faster' or 'more better').",
+    "unitIds": ["u06"]
+  },
+  {
+    "id": "g07",
+    "title": "Articles: a, an, and the",
+    "tags": ["articles", "a", "an", "the"],
+    "summary": "Introduce a singular countable item for the first time with a/an. Use 'the' when the listener knows exactly which item you mean.",
+    "examples": [
+      "I found a blue umbrella under a table.",
+      "The umbrella has a wooden handle."
+    ],
+    "watchOut": "Use 'an' before vowel sounds (an hour, an umbrella), not just vowel letters (a university).",
+    "unitIds": ["u07"]
+  },
+  {
+    "id": "g08",
+    "title": "Obligation & Prohibition (mustn't vs. don't have to)",
+    "tags": ["modals", "must", "mustn't", "don't have to", "rules"],
+    "summary": "'Don't have to' means something is optional. 'Mustn't' means something is strictly forbidden.",
+    "examples": [
+      "Entry is free today, so you don't have to buy a ticket.",
+      "You mustn't use a flash inside the gallery."
+    ],
+    "watchOut": "These two expressions have very different meanings—don't confuse 'not necessary' with 'prohibited'.",
+    "unitIds": ["u08"]
+  },
+  {
+    "id": "g09",
+    "title": "Can, Could, and Be Able To",
+    "tags": ["can", "could", "be able to", "ability"],
+    "summary": "Use 'can' for present ability. Because 'can' has no infinitive or participle, use 'be able to' after would like, want, will, or have.",
+    "examples": [
+      "I've been able to write clear summaries for a year.",
+      "I'd like to be able to lead a presentation without notes."
+    ],
+    "watchOut": "Say 'I'd like to be able to...', never 'I'd like to can...'",
+    "unitIds": ["u09"]
+  },
+  {
+    "id": "g10",
+    "title": "Past Perfect & Used To",
+    "tags": ["past perfect", "had", "used to", "habits"],
+    "summary": "Use Past Perfect (had + past participle) for the earlier of two past events. Use 'used to + base verb' for past habits that have changed.",
+    "examples": [
+      "By the time we arrived, the train had already departed.",
+      "Did you use to wake up early when you were a student?"
+    ],
+    "watchOut": "In questions with 'did', drop the -d: 'Did you use to...?'",
+    "unitIds": ["u10", "u11"]
+  },
+  {
+    "id": "g11",
+    "title": "Passive Voice",
+    "tags": ["passive", "been", "be", "past participle"],
+    "summary": "Use be + past participle when the result or affected thing is more important than who performed the action.",
+    "examples": [
+      "Today's design review has been moved to the third-floor studio.",
+      "All slides have already been uploaded."
+    ],
+    "watchOut": "Match the form of 'be' to the tense: is moved, was moved, has been moved.",
+    "unitIds": ["u12"]
+  },
+  {
+    "id": "g12",
+    "title": "Modals of Deduction (must / might / can't)",
+    "tags": ["deduction", "must", "might", "can't", "probability"],
+    "summary": "Use 'must' when you are almost certain, 'might/may' for possibility, and 'can't' when evidence rules something out.",
+    "examples": [
+      "His car isn't here, so he can't be in the building.",
+      "He might already be boarding the plane."
+    ],
+    "watchOut": "The opposite of logical 'must' is 'can't', not 'mustn't'.",
+    "unitIds": ["u13"]
+  },
+  {
+    "id": "g13",
+    "title": "Conditionals (1st, 2nd, and 3rd)",
+    "tags": ["if", "conditional", "will", "would", "would have"],
+    "summary": "1st (real future): If + present, will. 2nd (imaginary present): If + past, would. 3rd (imaginary past): If + had + p.p., would have + p.p.",
+    "examples": [
+      "If it rains, we'll move indoors.",
+      "If I lived closer to the sea, I would walk there every weekend.",
+      "If I had seen your message, I would have brought the charger."
+    ],
+    "watchOut": "Avoid putting 'will' or 'would' directly inside the 'if' clause.",
+    "unitIds": ["u14", "u15", "u18"]
+  },
+  {
+    "id": "g14",
+    "title": "Gerunds & Infinitives",
+    "tags": ["gerund", "infinitive", "-ing", "to"],
+    "summary": "Use verb-ing after prepositions (good at, interested in, look forward to) and verbs like enjoy or mind. Use to + verb after decide, want, or plan.",
+    "examples": [
+      "I'm good at breaking complex problems into steps.",
+      "Would you mind holding the lift door?"
+    ],
+    "watchOut": "In 'look forward to', 'to' is a preposition, so follow it with -ing ('look forward to meeting you').",
+    "unitIds": ["u16", "u22", "u28"]
+  },
+  {
+    "id": "g15",
+    "title": "Reported Questions & Question Tags",
+    "tags": ["reported", "indirect", "tags", "polite"],
+    "summary": "Reported questions use normal statement order (subject + verb). Question tags confirm information by inverting positive/negative auxiliaries.",
+    "examples": [
+      "She wanted to know where the pickup counter was.",
+      "You booked the table for seven, didn't you?"
+    ],
+    "watchOut": "Say 'where the counter was', never 'where was the counter' in reported speech.",
+    "unitIds": ["u17", "u21", "u23"]
+  },
+  {
+    "id": "g16",
+    "title": "Quantifiers, Relative Clauses & Phrasal Verbs",
+    "tags": ["few", "little", "who", "which", "phrasal verbs"],
+    "summary": "Use 'a few' with countable plurals and 'a little' with uncountables. Use 'who' for people and 'which' for things. Put pronouns in the middle of separable phrasal verbs.",
+    "examples": [
+      "I check messages a few times a day and have a little more quiet time.",
+      "My teacher, who has taught for thirty years, runs a tiny studio.",
+      "I'll pick some up and look it up on my phone."
+    ],
+    "watchOut": "Say 'look it up', not 'look up it'.",
+    "unitIds": ["u19", "u20", "u30"]
+  }
+]

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>English Journey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">EJ</div>
+        <div>
+          <h1>English Journey</h1>
+          <span class="brand-sub">Offline · v1.0</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="today">Today <span class="pill" id="nav-level-pill">A1</span></button>
+        <button class="nav-item" data-view="units">Learning Path <span class="pill" id="nav-units-pill">0/45</span></button>
+        <button class="nav-item" data-view="story">Story Club <span class="pill">4 ch</span></button>
+        <button class="nav-item" data-view="review">Smart Review <span class="pill" id="nav-review-pill">0</span></button>
+        <button class="nav-item" data-view="level">Level Test</button>
+        <button class="nav-item" data-view="grammar">Grammar Guide</button>
+        <button class="nav-item" data-view="writing">Writing Lab</button>
+        <button class="nav-item" data-view="speaking">Speaking Lab</button>
+        <button class="nav-item" data-view="progress">Progress &amp; Backup</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-dot"></div>
+        <span>100% Offline · Local Data</span>
+      </div>
+    </aside>
+
+    <main class="main" id="main"></main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

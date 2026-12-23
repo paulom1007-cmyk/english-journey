@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+content/audio/*.wav
+__pycache__/
