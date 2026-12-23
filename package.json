@@ -4,7 +4,7 @@
   "description": "Offline-first English study app with 30 original UK/US/IN audio units, FSRS 6 spaced repetition, Writing Lab, and Speaking Lab.",
   "main": "electron/main.js",
   "author": "English Journey Contributors",
-  "license": "MIT",
+  "license": "Unlicense",
   "scripts": {
     "start": "electron .",
     "build:mac": "electron-builder --mac",
