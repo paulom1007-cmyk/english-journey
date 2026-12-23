@@ -85,4 +85,6 @@ npm run build:win
 
 ## License
 
-Released under the [MIT License](LICENSE).
+All original code, curriculum units, exercises, and audio tracks in English Journey are released into the public domain under **[The Unlicense](LICENSE)** — completely free for anyone to use, modify, share, or build upon with zero restrictions.
+
+Bundled third-party open-source libraries (such as **Electron** and **ts-fsrs**) remain under their respective original licenses (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full attributions.
