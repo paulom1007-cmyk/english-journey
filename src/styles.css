@@ -272,3 +272,21 @@ textarea { min-height: 110px; resize: vertical; }
   border-bottom: 1px solid var(--border);
 }
 .checklist-item:last-child { border-bottom: none; }
+
+.lang-box {
+  padding: 6px 8px 0;
+}
+.lang-select {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.howto {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  padding: 9px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
