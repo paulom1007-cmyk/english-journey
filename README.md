@@ -36,9 +36,9 @@ Most language apps lock core features behind monthly paywalls, require constant 
 
 Grab the latest prebuilt installer from the **[Releases](https://github.com/paulom1007-cmyk/english-journey/releases)** page:
 
-- **macOS (Apple Silicon — M1/M2/M3/M4):** `English Journey-1.0.0-arm64.dmg`
-- **macOS (Intel):** `English Journey-1.0.0.dmg`
-- **Windows (x64):** `English Journey Setup 1.0.0.exe`
+- **macOS (Apple Silicon — M1/M2/M3/M4):** `English Journey-<version>-arm64.dmg`
+- **macOS (Intel):** `English Journey-<version>.dmg`
+- **Windows (x64):** `English Journey Setup <version>.exe`
 
 ### First-Launch Security Notice (Unsigned Open-Source Build)
 
