@@ -1,8 +1,33 @@
 # English Journey
 
-**A 100% offline, privacy-first English study app for macOS and Windows — combining a structured A1 → B1 curriculum, multi-accent audio, an interactive 4-chapter story, and FSRS 6 spaced repetition.**
+**100% offline, privacy-first English study app for macOS and Windows** — 45 UK/US/IN audio units (`A1 → B1`), an interactive 4-chapter story, an offline Level Test, and **FSRS 6** spaced repetition. No subscriptions, no ads, no accounts, no internet required after download.
 
-No subscriptions. No ads. No cloud accounts. No internet required after installation.
+---
+
+## Download Now (macOS & Windows)
+
+> **Don't download the source code ZIP unless you are a developer.** Use one of the ready-to-install downloads below:
+
+| Platform | Direct Installer | File |
+| :--- | :--- | :--- |
+| **Windows (64-bit)** | [**Download for Windows (.exe)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey.Setup.1.0.1.exe) | `English Journey Setup 1.0.1.exe` |
+| **macOS (Apple Silicon — M1/M2/M3/M4)** | [**Download for Mac Apple Silicon (.dmg)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey-1.0.1-arm64.dmg) | `English Journey-1.0.1-arm64.dmg` |
+| **macOS (Intel)** | [**Download for Mac Intel (.dmg)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey-1.0.1.dmg) | `English Journey-1.0.1.dmg` |
+
+Or browse all versions on the **[Releases Page](https://github.com/paulom1007-cmyk/english-journey/releases/latest)**.
+
+### First-Launch Security Notice (Free Unsigned Open-Source Build)
+Because English Journey is free and open-source without paid Apple/Windows code-signing certificates, your OS may show a standard warning on first launch:
+- **Windows:** Click **More info → Run anyway** on the SmartScreen prompt.
+- **macOS:** Drag **English Journey.app** into **Applications**. If macOS says the app cannot be opened or is damaged, run this once in Terminal:
+  ```bash
+  xattr -cr "/Applications/English Journey.app"
+  ```
+
+### Downloaded the Repository Folder Instead?
+Double-click the quick launcher right at the top of the folder:
+- **Windows:** `INSTALL-WINDOWS.bat`
+- **macOS:** `INSTALL-MAC.command`
 
 ---
 
@@ -16,7 +41,7 @@ Most language apps lock core features behind monthly paywalls, require constant 
 
 ---
 
-## What's Inside (v1.0)
+## What's Inside
 
 | Module | What You Get |
 | :--- | :--- |
@@ -29,26 +54,6 @@ Most language apps lock core features behind monthly paywalls, require constant 
 | **Writing Lab** | Write short paragraphs offline, run targeted grammar rule checks, and convert detected mistakes into FSRS review cards. |
 | **Speaking Lab** | Shadow all 45 audio tracks at your own pace, record temporary voice clips locally, and listen back to self-assess your pronunciation. |
 | **Local Backups & Portability** | Automatic daily rotating backups plus one-click JSON export/import so you can carry your progress between Windows and macOS anytime. |
-
----
-
-## Download & Install (macOS & Windows)
-
-Grab the latest prebuilt installer from the **[Releases](https://github.com/paulom1007-cmyk/english-journey/releases)** page:
-
-- **macOS (Apple Silicon — M1/M2/M3/M4):** `English Journey-<version>-arm64.dmg`
-- **macOS (Intel):** `English Journey-<version>.dmg`
-- **Windows (x64):** `English Journey Setup <version>.exe`
-
-### First-Launch Security Notice (Unsigned Open-Source Build)
-
-Because English Journey is a free open-source release without paid Apple Developer or Windows EV code-signing certificates, your operating system may display a standard warning on first launch:
-
-- **macOS:** Open the `.dmg` and drag **English Journey.app** into **Applications**. If macOS says the app cannot be opened or is damaged, clear the browser quarantine attribute once in Terminal:
-  ```bash
-  xattr -cr "/Applications/English Journey.app"
-  ```
-- **Windows:** On the SmartScreen prompt, click **More info → Run anyway**.
 
 ---
 
@@ -66,7 +71,7 @@ npm start
 Build desktop installers locally (output saved to `dist/`):
 
 ```bash
-# macOS (.dmg for arm64 & x64)
+# macOS (.dmg)
 npm run build:mac
 
 # Windows (.exe NSIS installer)
