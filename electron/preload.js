@@ -7,5 +7,6 @@ contextBridge.exposeInMainWorld('journeyAPI', {
   exportProgress: (state) => ipcRenderer.invoke('journey:exportProgress', state),
   importProgress: () => ipcRenderer.invoke('journey:importProgress'),
   loadContent: (filename) => ipcRenderer.invoke('journey:loadContent', filename),
+  loadLocale: (code) => ipcRenderer.invoke('journey:loadLocale', code),
   appInfo: () => ipcRenderer.invoke('journey:appInfo')
 });
