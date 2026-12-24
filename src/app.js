@@ -5,6 +5,8 @@ const state = {
   writingRules: [],
   levelTest: [],
   story: [],
+  enBundle: null,
+  localeBundle: null,
   selectedChapterId: 'ch1',
   levelDraft: {},
   view: 'today',
@@ -28,6 +30,65 @@ function esc(value) {
     .replace(/'/g, '&#39;');
 }
 
+function t(key, vars = {}) {
+  let str =
+    state.localeBundle?.ui?.[key] ??
+    state.enBundle?.ui?.[key] ??
+    key;
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.replaceAll(`{${k}}`, String(v));
+  }
+  return str;
+}
+
+function unitGrammarText(unit) {
+  return state.localeBundle?.unitGrammar?.[unit.id] || unit.grammarRule;
+}
+
+function grammarGuideText(item) {
+  const tr = state.localeBundle?.grammarGuide?.[item.id];
+  return {
+    summary: tr?.summary || item.summary,
+    watchOut: tr?.watchOut || item.watchOut
+  };
+}
+
+function writingRuleText(index, fallback) {
+  return state.localeBundle?.writingRules?.[index] || fallback;
+}
+
+function storyGlossaryMeaning(term, fallback) {
+  return state.localeBundle?.storyGlossary?.[term] || fallback;
+}
+
+function updateStaticChrome() {
+  document.documentElement.lang = state.data?.uiLang || 'en';
+  document.getElementById('brand-sub').textContent = t('brandSub');
+  document.getElementById('lbl-today').textContent = t('navToday');
+  document.getElementById('lbl-units').textContent = t('navPath');
+  document.getElementById('lbl-story').textContent = t('navStory');
+  document.getElementById('lbl-review').textContent = t('navReview');
+  document.getElementById('lbl-level').textContent = t('navLevel');
+  document.getElementById('lbl-grammar').textContent = t('navGrammar');
+  document.getElementById('lbl-writing').textContent = t('navWriting');
+  document.getElementById('lbl-speaking').textContent = t('navSpeaking');
+  document.getElementById('lbl-progress').textContent = t('navProgress');
+  document.getElementById('lbl-lang').textContent = t('languageLabel');
+  document.getElementById('lbl-offline-footer').textContent = t('offlineFooter');
+  const sel = document.getElementById('lang-select');
+  if (sel && state.data?.uiLang) sel.value = state.data.uiLang;
+}
+
+async function applyLanguage(code) {
+  state.localeBundle = code === 'en'
+    ? state.enBundle
+    : await window.journeyAPI.loadLocale(code);
+  state.data.uiLang = code;
+  updateStaticChrome();
+  await save();
+  render();
+}
+
 async function save() {
   state.data.days[todayKey()] = 1;
   await window.journeyAPI.saveState(state.data);
@@ -41,14 +102,14 @@ function getDueCards() {
   for (const [id, item] of Object.entries(state.data.mistakes || {})) {
     const dueDate = item.dueDate || today;
     if (dueDate <= today) {
-      due.push({ key: 'mistake:' + id, type: 'Error Bank', ...item });
+      due.push({ key: 'mistake:' + id, type: t('typeErrorBank'), ...item });
     }
   }
 
   for (const card of state.data.customCards || []) {
     const dueDate = card.dueDate || today;
     if (dueDate <= today) {
-      due.push({ key: 'custom:' + card.id, type: card.source || 'Personal Card', ...card });
+      due.push({ key: 'custom:' + card.id, type: card.source || t('typePersonalCard'), ...card });
     }
   }
 
@@ -104,64 +165,64 @@ function renderToday(main) {
   const hasLevelTest = (state.data.levelHistory || []).length > 0;
 
   const tasks = [
-    { id: 'review', label: `Smart Review (${due.length} due cards · ~5 min)` },
-    { id: 'unit', label: `Unit ${nextUnit.code}: ${nextUnit.title} (${nextUnit.cefr} · ${nextUnit.accent} · ~10 min)` },
-    { id: 'speaking', label: 'Speaking Lab or Story Club shadowing (~5 min)' },
-    { id: 'writing', label: 'Writing Lab: write 3–4 sentences & check offline (~5 min)' }
+    { id: 'review', label: t('taskReview', { count: due.length }) },
+    { id: 'unit', label: t('taskUnit', { code: nextUnit.code, title: nextUnit.title, cefr: nextUnit.cefr, accent: nextUnit.accent }) },
+    { id: 'speaking', label: t('taskSpeaking') },
+    { id: 'writing', label: t('taskWriting') }
   ];
 
   main.innerHTML = `
-    <h2>Today's Study Plan</h2>
-    <p class="subtitle">100% offline routine · Track: <strong>${esc(state.data.level || 'A1')}</strong> · UK, US, and Indian English audio + FSRS 6.</p>
+    <h2>${esc(t('todayTitle'))}</h2>
+    <p class="subtitle">${esc(t('todaySubtitle', { level: state.data.level || 'A1' }))}</p>
 
     ${!hasLevelTest ? `
       <div class="card" style="background:var(--primary-soft);border-color:#c6cff0;">
         <div class="between">
           <div>
-            <strong style="color:var(--primary);">New here? Find your starting track (A1, A2, or B1)</strong>
-            <div style="font-size:13px;color:var(--muted);">Take the 5-minute offline Level Test to tailor your Learning Path.</div>
+            <strong style="color:var(--primary);">${esc(t('ctaLevelTitle'))}</strong>
+            <div style="font-size:13px;color:var(--muted);">${esc(t('ctaLevelDesc'))}</div>
           </div>
-          <button class="btn primary" id="cta-level-test">Take Level Test</button>
+          <button class="btn primary" id="cta-level-test">${esc(t('ctaLevelBtn'))}</button>
         </div>
       </div>
     ` : ''}
 
     <div class="grid-3">
       <div class="card">
-        <div class="stat-label">Units Completed</div>
+        <div class="stat-label">${esc(t('statCompleted'))}</div>
         <div class="stat-value">${doneCount} / ${state.units.length}</div>
       </div>
       <div class="card">
-        <div class="stat-label">Due for Review</div>
+        <div class="stat-label">${esc(t('statDue'))}</div>
         <div class="stat-value">${due.length}</div>
       </div>
       <div class="card">
-        <div class="stat-label">Study Days</div>
+        <div class="stat-label">${esc(t('statDays'))}</div>
         <div class="stat-value">${streak}</div>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h3>Recommended Next Unit</h3>
+        <h3>${esc(t('recommendedUnit'))}</h3>
         <div class="row" style="margin-bottom:8px;">
           <span class="badge">${esc(nextUnit.cefr)}</span>
           <span class="badge ${esc(nextUnit.accent.toLowerCase())}">${esc(nextUnit.accent)}</span>
         </div>
-        <p style="margin:6px 0 4px;font-weight:600;">Unit ${esc(nextUnit.code)} · ${esc(nextUnit.title)}</p>
+        <p style="margin:6px 0 4px;font-weight:600;">${esc(nextUnit.code)} · ${esc(nextUnit.title)}</p>
         <p class="subtitle" style="margin-bottom:14px;">${esc(nextUnit.topic)}</p>
         <div class="row">
-          <button class="btn primary" id="open-next-unit">Start Unit ${esc(nextUnit.code)}</button>
-          <button class="btn" id="open-due-review">Smart Review (${due.length})</button>
+          <button class="btn primary" id="open-next-unit">${esc(t('startUnit', { code: nextUnit.code }))}</button>
+          <button class="btn" id="open-due-review">${esc(t('openReview', { count: due.length }))}</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>Daily Checklist (${esc(today)})</h3>
-        ${tasks.map((t) => `
+        <h3>${esc(t('dailyChecklist', { date: today }))}</h3>
+        ${tasks.map((task) => `
           <label class="checklist-item">
-            <input type="checkbox" data-check="${esc(t.id)}" ${checks[t.id] ? 'checked' : ''} />
-            <span>${esc(t.label)}</span>
+            <input type="checkbox" data-check="${esc(task.id)}" ${checks[task.id] ? 'checked' : ''} />
+            <span>${esc(task.label)}</span>
           </label>
         `).join('')}
       </div>
@@ -196,21 +257,21 @@ function renderUnits(main) {
   main.innerHTML = `
     <div class="between" style="margin-bottom:14px;">
       <div>
-        <h2>Learning Path (45 Original Units · A1 → B1)</h2>
-        <p class="subtitle" style="margin-bottom:0;">British (UK), American (US), and Indian (IN) audio tracks organized from Beginner (A1) to Intermediate (B1).</p>
+        <h2>${esc(t('pathTitle'))}</h2>
+        <p class="subtitle" style="margin-bottom:0;">${esc(t('pathSubtitle'))}</p>
       </div>
       <div class="row">
         <select id="filter-cefr" style="width:auto;">
-          <option value="ALL" ${cefr === 'ALL' ? 'selected' : ''}>All Levels (A1–B1)</option>
-          <option value="A1" ${cefr === 'A1' ? 'selected' : ''}>A1 Beginner (${countBy('A1')})</option>
-          <option value="A2" ${cefr === 'A2' ? 'selected' : ''}>A2 Pre-Intermediate (${countBy('A2')})</option>
-          <option value="B1" ${cefr === 'B1' ? 'selected' : ''}>B1 Intermediate (${countBy('B1')})</option>
+          <option value="ALL" ${cefr === 'ALL' ? 'selected' : ''}>${esc(t('allLevels'))}</option>
+          <option value="A1" ${cefr === 'A1' ? 'selected' : ''}>${esc(t('levelA1', { count: countBy('A1') }))}</option>
+          <option value="A2" ${cefr === 'A2' ? 'selected' : ''}>${esc(t('levelA2', { count: countBy('A2') }))}</option>
+          <option value="B1" ${cefr === 'B1' ? 'selected' : ''}>${esc(t('levelB1', { count: countBy('B1') }))}</option>
         </select>
         <select id="filter-accent" style="width:auto;">
-          <option value="ALL" ${accent === 'ALL' ? 'selected' : ''}>All Accents</option>
-          <option value="UK" ${accent === 'UK' ? 'selected' : ''}>British (UK)</option>
-          <option value="US" ${accent === 'US' ? 'selected' : ''}>American (US)</option>
-          <option value="IN" ${accent === 'IN' ? 'selected' : ''}>Indian (IN)</option>
+          <option value="ALL" ${accent === 'ALL' ? 'selected' : ''}>${esc(t('allAccents'))}</option>
+          <option value="UK" ${accent === 'UK' ? 'selected' : ''}>${esc(t('accentUK'))}</option>
+          <option value="US" ${accent === 'US' ? 'selected' : ''}>${esc(t('accentUS'))}</option>
+          <option value="IN" ${accent === 'IN' ? 'selected' : ''}>${esc(t('accentIN'))}</option>
         </select>
       </div>
     </div>
@@ -225,9 +286,9 @@ function renderUnits(main) {
                 <span class="badge">${esc(u.cefr)}</span>
                 <span class="badge ${esc(u.accent.toLowerCase())}">${esc(u.accent)}</span>
               </div>
-              ${isDone ? '<span class="badge done">Completed</span>' : ''}
+              ${isDone ? `<span class="badge done">${esc(t('completedBadge'))}</span>` : ''}
             </div>
-            <strong>Unit ${esc(u.code)} · ${esc(u.title)}</strong>
+            <strong>${esc(u.code)} · ${esc(u.title)}</strong>
             <span style="font-size:12px;color:var(--muted);">${esc(u.topic)}</span>
           </div>
         `;
@@ -249,15 +310,17 @@ function renderLevelTest(main) {
   main.innerHTML = `
     <div class="between" style="margin-bottom:14px;">
       <div>
-        <h2>Offline Level Test (A1 → B1)</h2>
-        <p class="subtitle" style="margin-bottom:0;">15 progressive questions to place you in the right track (A1 Beginner, A2 Pre-Intermediate, or B1 Intermediate).</p>
+        <h2>${esc(t('levelTitle'))}</h2>
+        <p class="subtitle" style="margin-bottom:0;">${esc(t('levelSubtitle'))}</p>
       </div>
-      <span class="badge">Current Track: ${esc(state.data.level || 'A1')}</span>
+      <span class="badge">${esc(t('currentTrack', { level: state.data.level || 'A1' }))}</span>
     </div>
+
+    <div class="howto">${esc(t('helpLevel'))}</div>
 
     ${history.length ? `
       <div class="card">
-        <h3>Previous Results</h3>
+        <h3>${esc(t('prevResults'))}</h3>
         <div class="row">
           ${history.slice(-4).reverse().map((h) => `<span class="badge">${esc(h.date)}: ${esc(h.level)} (${esc(h.score)}/15)</span>`).join('')}
         </div>
@@ -276,8 +339,8 @@ function renderLevelTest(main) {
         </div>
       `).join('')}
       <div class="between">
-        <span style="font-size:13px;color:var(--muted);">Answered: ${answered} / ${state.levelTest.length}</span>
-        <button class="btn primary" id="finish-level-test">Finish &amp; Set My Track</button>
+        <span style="font-size:13px;color:var(--muted);">${esc(t('answeredCount', { done: answered, total: state.levelTest.length }))}</span>
+        <button class="btn primary" id="finish-level-test">${esc(t('finishLevelBtn'))}</button>
       </div>
       <div id="level-fb"></div>
     </div>
@@ -310,8 +373,7 @@ function renderLevelTest(main) {
     await save();
     document.getElementById('level-fb').innerHTML = `
       <div class="feedback ok">
-        <strong>Placement complete: ${esc(level)}</strong> (Score: ${score}/15 · A1: ${a1}/5, A2: ${a2}/5, B1: ${b1}/5).
-        Your <strong>Today</strong> plan and <strong>Learning Path</strong> are now tailored to <strong>${esc(level)}</strong>!
+        ${esc(t('placementDone', { level, score, a1, a2, b1 }))}
       </div>
     `;
   };
@@ -324,30 +386,32 @@ function renderUnitDetail(main) {
   const savedListen = state.data.listeningAnswers[u.id];
   const savedFill = state.data.fillAnswers[u.id] || '';
   const isDone = Boolean(state.data.completedUnits[u.id]);
+  const grammarRule = unitGrammarText(u);
 
   main.innerHTML = `
     <div class="between" style="margin-bottom:16px;">
-      <button class="btn" id="back-units">← All ${state.units.length} Units</button>
+      <button class="btn" id="back-units">${esc(t('backAllUnits', { count: state.units.length }))}</button>
       <div class="row">
         <span class="badge">${esc(u.cefr)}</span>
-        <span class="badge ${esc(u.accent.toLowerCase())}">${esc(u.accent)} Accent</span>
-        ${isDone ? '<span class="badge done">Completed</span>' : ''}
+        <span class="badge ${esc(u.accent.toLowerCase())}">${esc(t('accentLabel', { accent: u.accent }))}</span>
+        ${isDone ? `<span class="badge done">${esc(t('completedBadge'))}</span>` : ''}
       </div>
     </div>
 
-    <h2>Unit ${esc(u.code)} · ${esc(u.title)}</h2>
+    <h2>${esc(u.code)} · ${esc(u.title)}</h2>
     <p class="subtitle">${esc(u.topic)}</p>
 
     <div class="card">
-      <h3>1. Listening Audio</h3>
+      <h3>${esc(t('secListening'))}</h3>
+      <div class="howto">${esc(t('helpListening'))}</div>
       <div class="audio-box">
         <audio id="unit-audio" controls src="../${esc(u.audioFile)}"></audio>
         <div class="between">
           <div class="row">
-            <span style="font-size:12px;color:var(--muted);">Speed:</span>
+            <span style="font-size:12px;color:var(--muted);">${esc(t('speed'))}</span>
             ${[0.75, 0.9, 1.0, 1.2].map((r) => `<button class="btn small speed-btn" data-rate="${r}">${r}x</button>`).join('')}
           </div>
-          <button class="btn small" id="toggle-transcript">Show Transcript</button>
+          <button class="btn small" id="toggle-transcript">${esc(t('showTranscript'))}</button>
         </div>
         <div class="transcript" id="transcript-box" style="display:none;">${esc(u.script)}</div>
       </div>
@@ -367,29 +431,31 @@ function renderUnitDetail(main) {
     </div>
 
     <div class="card">
-      <h3>2. Complete the Sentence</h3>
+      <h3>${esc(t('secComplete'))}</h3>
+      <div class="howto">${esc(t('helpComplete'))}</div>
       <p style="font-size:15px;margin-bottom:10px;">${esc(u.fillPrompt)}</p>
       <div class="row" style="margin-bottom:10px;">
-        <input class="input" id="fill-input" style="flex:1;" placeholder="Type your answer..." value="${esc(savedFill)}" />
-        <button class="btn primary" id="check-fill">Check</button>
+        <input class="input" id="fill-input" style="flex:1;" placeholder="${esc(t('typeAnswer'))}" value="${esc(savedFill)}" />
+        <button class="btn primary" id="check-fill">${esc(t('checkBtn'))}</button>
       </div>
       <div class="row" style="margin-bottom:8px;">
-        <span style="font-size:12px;color:var(--muted);">Quick choices:</span>
+        <span style="font-size:12px;color:var(--muted);">${esc(t('quickChoices'))}</span>
         ${u.fillChoices.map((ch) => `<button class="btn small choice-chip">${esc(ch)}</button>`).join('')}
       </div>
       <div id="fill-fb"></div>
       <div class="feedback info" style="margin-top:12px;">
-        <strong>Grammar Focus:</strong> ${esc(u.grammarRule)}
+        <strong>${esc(t('grammarFocus'))}</strong> ${esc(grammarRule)}
       </div>
     </div>
 
     <div class="card">
-      <h3>3. Oral Practice (Self-Assessment)</h3>
-      <p style="margin:0 0 6px;"><strong>Prompt:</strong> ${esc(u.speakingPrompt)}</p>
-      <p class="subtitle" style="margin-bottom:12px;">Starter: <em>${esc(u.speakingStarter)}</em></p>
+      <h3>${esc(t('secOral'))}</h3>
+      <div class="howto">${esc(t('helpOral'))}</div>
+      <p style="margin:0 0 6px;"><strong>${esc(t('promptLabel'))}</strong> ${esc(u.speakingPrompt)}</p>
+      <p class="subtitle" style="margin-bottom:12px;">${esc(t('starterLabel'))} <em>${esc(u.speakingStarter)}</em></p>
       <div class="row">
-        <button class="btn" id="rec-btn">Record Voice</button>
-        <button class="btn ok" id="mark-complete">${isDone ? 'Completed ✓' : 'Mark Unit Complete'}</button>
+        <button class="btn" id="rec-btn">${esc(t('recordVoice'))}</button>
+        <button class="btn ok" id="mark-complete">${esc(isDone ? t('completedCheck') : t('markComplete'))}</button>
       </div>
       <div id="rec-area" style="margin-top:10px;"></div>
     </div>
@@ -406,7 +472,7 @@ function renderUnitDetail(main) {
   document.getElementById('toggle-transcript').onclick = (e) => {
     const hidden = tBox.style.display === 'none';
     tBox.style.display = hidden ? 'block' : 'none';
-    e.target.textContent = hidden ? 'Hide Transcript' : 'Show Transcript';
+    e.target.textContent = hidden ? t('hideTranscript') : t('showTranscript');
   };
 
   main.querySelectorAll('.option-btn').forEach((btn) => {
@@ -415,7 +481,7 @@ function renderUnitDetail(main) {
       state.data.listeningAnswers[u.id] = idx;
       if (idx !== u.listeningAnswer) {
         state.data.mistakes[`listen_${u.id}`] = {
-          front: `[Listening · Unit ${u.code}] ${u.listeningQuestion}`,
+          front: `[Listening · ${u.code}] ${u.listeningQuestion}`,
           back: u.listeningOptions[u.listeningAnswer],
           note: u.script,
           dueDate: todayKey()
@@ -437,13 +503,13 @@ function renderUnitDetail(main) {
     const ok = val.toLowerCase() === u.fillAnswer.toLowerCase();
     const fb = document.getElementById('fill-fb');
     if (ok) {
-      fb.innerHTML = `<div class="feedback ok">Correct! "${esc(u.fillAnswer)}"</div>`;
+      fb.innerHTML = `<div class="feedback ok">${esc(t('correctMsg', { answer: u.fillAnswer }))}</div>`;
     } else {
-      fb.innerHTML = `<div class="feedback err">Not quite. Expected: <strong>${esc(u.fillAnswer)}</strong>. Added to Smart Review.</div>`;
+      fb.innerHTML = `<div class="feedback err">${esc(t('wrongMsg', { answer: u.fillAnswer }))}</div>`;
       state.data.mistakes[`fill_${u.id}`] = {
-        front: `[Complete · Unit ${u.code}] ${u.fillPrompt}`,
+        front: `[Complete · ${u.code}] ${u.fillPrompt}`,
         back: u.fillAnswer,
-        note: u.grammarRule,
+        note: grammarRule,
         dueDate: todayKey()
       };
     }
@@ -469,7 +535,7 @@ function setupRecorderButton(btn, container) {
         state.mediaRecorder = new MediaRecorder(stream);
         state.mediaRecorder.ondataavailable = (e) => { if (e.data.size) state.recordedChunks.push(e.data); };
         state.mediaRecorder.onstop = () => {
-          stream.getTracks().forEach((t) => t.stop());
+          stream.getTracks().forEach((tr) => tr.stop());
           const blob = new Blob(state.recordedChunks, { type: 'audio/webm' });
           if (state.recordedUrl) URL.revokeObjectURL(state.recordedUrl);
           state.recordedUrl = URL.createObjectURL(blob);
@@ -477,15 +543,15 @@ function setupRecorderButton(btn, container) {
         };
         state.mediaRecorder.start();
         recording = true;
-        btn.textContent = 'Stop Recording';
+        btn.textContent = t('stopRecording');
         btn.classList.add('err');
       } catch (err) {
-        container.innerHTML = `<div class="feedback err">Microphone unavailable: ${esc(err.message)}</div>`;
+        container.innerHTML = `<div class="feedback err">${esc(t('micUnavailable', { error: err.message }))}</div>`;
       }
     } else {
       state.mediaRecorder?.stop();
       recording = false;
-      btn.textContent = 'Record Again';
+      btn.textContent = t('recordAgain');
       btn.classList.remove('err');
     }
   };
@@ -498,11 +564,13 @@ function renderReview(main) {
   main.innerHTML = `
     <div class="between" style="margin-bottom:14px;">
       <div>
-        <h2>Smart Review (FSRS 6)</h2>
-        <p class="subtitle" style="margin-bottom:0;">Adaptive spaced repetition for your Error Bank and personal flashcards.</p>
+        <h2>${esc(t('reviewTitle'))}</h2>
+        <p class="subtitle" style="margin-bottom:0;">${esc(t('reviewSubtitle'))}</p>
       </div>
-      <span class="badge">${due.length} due today</span>
+      <span class="badge">${esc(t('dueToday', { count: due.length }))}</span>
     </div>
+
+    <div class="howto">${esc(t('helpReview'))}</div>
 
     ${current ? `
       <div class="card">
@@ -510,34 +578,34 @@ function renderReview(main) {
         <h3 style="margin-top:12px;">${esc(current.front)}</h3>
         ${state.reviewRevealed ? `
           <div class="feedback ok" style="margin:14px 0;">
-            <strong>Answer:</strong> ${esc(current.back)}
+            <strong>${esc(t('answerLabel'))}</strong> ${esc(current.back)}
             ${current.note ? `<div style="margin-top:6px;color:var(--ink);">${esc(current.note)}</div>` : ''}
           </div>
           <div class="row">
-            <button class="btn err" data-grade="0">Again</button>
-            <button class="btn warn" data-grade="1">Hard</button>
-            <button class="btn primary" data-grade="2">Good</button>
-            <button class="btn ok" data-grade="3">Easy</button>
+            <button class="btn err" data-grade="0">${esc(t('rateAgain'))}</button>
+            <button class="btn warn" data-grade="1">${esc(t('rateHard'))}</button>
+            <button class="btn primary" data-grade="2">${esc(t('rateGood'))}</button>
+            <button class="btn ok" data-grade="3">${esc(t('rateEasy'))}</button>
           </div>
         ` : `
-          <button class="btn primary" id="reveal-btn" style="margin-top:12px;">Show Answer</button>
+          <button class="btn primary" id="reveal-btn" style="margin-top:12px;">${esc(t('showAnswer'))}</button>
         `}
       </div>
     ` : `
       <div class="card">
-        <h3>All caught up!</h3>
-        <p class="subtitle" style="margin-bottom:0;">No cards due right now. Complete units or add personal vocabulary cards below.</p>
+        <h3>${esc(t('allCaughtUp'))}</h3>
+        <p class="subtitle" style="margin-bottom:0;">${esc(t('noCardsDue'))}</p>
       </div>
     `}
 
     <div class="card">
-      <h3>Add Personal Flashcard</h3>
+      <h3>${esc(t('addCardTitle'))}</h3>
       <div class="grid-2">
-        <input class="input" id="card-front" placeholder="Front (word, expression, or prompt)" />
-        <input class="input" id="card-back" placeholder="Back (meaning or answer)" />
+        <input class="input" id="card-front" placeholder="${esc(t('cardFrontPh'))}" />
+        <input class="input" id="card-back" placeholder="${esc(t('cardBackPh'))}" />
       </div>
-      <input class="input" id="card-note" placeholder="Optional example sentence" style="margin-top:10px;" />
-      <button class="btn primary" id="add-card-btn" style="margin-top:10px;">Save Card to FSRS</button>
+      <input class="input" id="card-note" placeholder="${esc(t('cardNotePh'))}" style="margin-top:10px;" />
+      <button class="btn primary" id="add-card-btn" style="margin-top:10px;">${esc(t('saveCardBtn'))}</button>
     </div>
   `;
 
@@ -575,7 +643,7 @@ function renderReview(main) {
       front,
       back,
       note,
-      source: 'Personal Card',
+      source: t('typePersonalCard'),
       dueDate: todayKey()
     });
     await save();
@@ -600,20 +668,22 @@ function renderStory(main) {
   main.innerHTML = `
     <div class="between" style="margin-bottom:14px;">
       <div>
-        <h2>Story · The Conversation Club</h2>
-        <p class="subtitle" style="margin-bottom:0;">4 interactive chapters. Click highlighted phrases to explore meaning and save them to Smart Review.</p>
+        <h2>${esc(t('storyTitle'))}</h2>
+        <p class="subtitle" style="margin-bottom:0;">${esc(t('storySubtitle'))}</p>
       </div>
       <div class="row">
         ${state.story.map((c) => `<button class="btn ${c.id === ch.id ? 'primary' : ''}" data-ch="${esc(c.id)}">Ch ${c.number}</button>`).join('')}
       </div>
     </div>
 
+    <div class="howto">${esc(t('helpStory'))}</div>
+
     <div class="card">
-      <h3>Chapter ${ch.number} · ${esc(ch.title)}</h3>
+      <h3>${esc(t('chapterLabel', { num: ch.number, title: ch.title }))}</h3>
       <div class="audio-box" style="margin-bottom:14px;">
         <audio id="story-audio" controls src="../${esc(ch.audioFile)}"></audio>
         <div class="row">
-          <span style="font-size:12px;color:var(--muted);">Speed:</span>
+          <span style="font-size:12px;color:var(--muted);">${esc(t('speed'))}</span>
           ${[0.75, 0.9, 1.0, 1.15].map((r) => `<button class="btn small story-rate" data-rate="${r}">${r}x</button>`).join('')}
         </div>
       </div>
@@ -622,7 +692,7 @@ function renderStory(main) {
     </div>
 
     <div class="card">
-      <h3>Chapter Comprehension</h3>
+      <h3>${esc(t('chapterComp'))}</h3>
       ${ch.questions.map((q, qi) => {
         const key = `${ch.id}_${qi}`;
         const saved = storyAnswers[key];
@@ -643,9 +713,9 @@ function renderStory(main) {
     </div>
 
     <div class="card">
-      <h3>Speaking / Reflection</h3>
+      <h3>${esc(t('storyReflect'))}</h3>
       <p style="margin:0 0 10px;">${esc(ch.prompt)}</p>
-      <button class="btn primary" id="story-rec-btn">Record Your Answer</button>
+      <button class="btn primary" id="story-rec-btn">${esc(t('recordAnswer'))}</button>
       <div id="story-rec-area" style="margin-top:10px;"></div>
     </div>
   `;
@@ -662,25 +732,26 @@ function renderStory(main) {
   main.querySelectorAll('.story-mark').forEach((el) => {
     el.onclick = () => {
       const g = ch.glossary[Number(el.dataset.g)];
+      const localizedMeaning = storyGlossaryMeaning(g.term, g.meaning);
       const box = document.getElementById('story-glossary-box');
       box.innerHTML = `
         <div class="feedback info">
-          <div><strong>${esc(g.term)}</strong> — ${esc(g.meaning)}</div>
+          <div><strong>${esc(g.term)}</strong> — ${esc(localizedMeaning)}</div>
           <div style="margin:4px 0 8px;"><em>"${esc(g.example)}"</em></div>
-          <button class="btn small primary" id="save-story-phrase">Save to Smart Review</button>
+          <button class="btn small primary" id="save-story-phrase">${esc(t('saveSmartReview'))}</button>
         </div>
       `;
       document.getElementById('save-story-phrase').onclick = async (e) => {
         state.data.customCards.push({
           id: `story_${ch.id}_${Date.now()}`,
           front: `[Story Ch ${ch.number}] ${g.term}`,
-          back: g.meaning,
+          back: localizedMeaning,
           note: g.example,
           source: 'Story Club',
           dueDate: todayKey()
         });
         await save();
-        e.target.textContent = 'Saved ✓';
+        e.target.textContent = t('savedCheck');
         e.target.disabled = true;
       };
     };
@@ -710,35 +781,42 @@ function renderStory(main) {
 
 function renderGrammar(main) {
   main.innerHTML = `
-    <h2>Grammar Guide</h2>
-    <p class="subtitle">16 offline reference cards linked directly to the Learning Path units.</p>
-    <input class="input" id="grammar-search" placeholder="Search topic (e.g., do, would, passive, for/since, phrasal)..." value="${esc(state.grammarQuery)}" style="margin-bottom:16px;" />
+    <h2>${esc(t('grammarTitle'))}</h2>
+    <p class="subtitle">${esc(t('grammarSubtitle'))}</p>
+    <input class="input" id="grammar-search" placeholder="${esc(t('grammarSearchPh'))}" value="${esc(state.grammarQuery)}" style="margin-bottom:16px;" />
     <div id="grammar-list"></div>
   `;
 
   const renderList = () => {
     const q = state.grammarQuery.trim().toLowerCase();
-    const items = state.grammar.filter((g) =>
-      !q ||
-      g.title.toLowerCase().includes(q) ||
-      g.summary.toLowerCase().includes(q) ||
-      g.tags.some((t) => t.toLowerCase().includes(q))
-    );
+    const items = state.grammar.filter((g) => {
+      const loc = grammarGuideText(g);
+      return (
+        !q ||
+        g.title.toLowerCase().includes(q) ||
+        loc.summary.toLowerCase().includes(q) ||
+        g.summary.toLowerCase().includes(q) ||
+        g.tags.some((tag) => tag.toLowerCase().includes(q))
+      );
+    });
     const list = document.getElementById('grammar-list');
-    list.innerHTML = items.length ? items.map((g) => `
-      <div class="card">
-        <h3>${esc(g.title)}</h3>
-        <p>${esc(g.summary)}</p>
-        <ul>${g.examples.map((ex) => `<li><em>${esc(ex)}</em></li>`).join('')}</ul>
-        <div class="feedback info" style="margin-bottom:10px;"><strong>Watch out:</strong> ${esc(g.watchOut)}</div>
-        <div class="row">
-          ${g.unitIds.map((uid) => {
-            const u = state.units.find((x) => x.id === uid);
-            return u ? `<button class="btn small jump-unit" data-unit="${esc(uid)}">Practice Unit ${esc(u.code)}</button>` : '';
-          }).join('')}
+    list.innerHTML = items.length ? items.map((g) => {
+      const loc = grammarGuideText(g);
+      return `
+        <div class="card">
+          <h3>${esc(g.title)}</h3>
+          <p>${esc(loc.summary)}</p>
+          <ul>${g.examples.map((ex) => `<li><em>${esc(ex)}</em></li>`).join('')}</ul>
+          <div class="feedback info" style="margin-bottom:10px;"><strong>${esc(t('watchOut'))}</strong> ${esc(loc.watchOut)}</div>
+          <div class="row">
+            ${g.unitIds.map((uid) => {
+              const u = state.units.find((x) => x.id === uid);
+              return u ? `<button class="btn small jump-unit" data-unit="${esc(uid)}">${esc(t('practiceUnitBtn', { code: u.code }))}</button>` : '';
+            }).join('')}
+          </div>
         </div>
-      </div>
-    `).join('') : '<div class="card"><p class="subtitle" style="margin:0;">No grammar cards match your search.</p></div>';
+      `;
+    }).join('') : `<div class="card"><p class="subtitle" style="margin:0;">${esc(t('noGrammarMatch'))}</p></div>`;
 
     list.querySelectorAll('.jump-unit').forEach((btn) => {
       btn.onclick = () => setView('units', btn.dataset.unit);
@@ -755,14 +833,15 @@ function renderGrammar(main) {
 function renderWriting(main) {
   const draft = state.data.writingDrafts.main || '';
   main.innerHTML = `
-    <h2>Writing Lab</h2>
-    <p class="subtitle">Write short paragraphs offline, check against targeted grammar rules, and save fixes to Smart Review.</p>
+    <h2>${esc(t('writingTitle'))}</h2>
+    <p class="subtitle">${esc(t('writingSubtitle'))}</p>
+    <div class="howto">${esc(t('helpWriting'))}</div>
 
     <div class="card">
-      <textarea id="writing-text" placeholder="Write 3–5 sentences in English (e.g., about your week, a past trip, or an imaginary plan)...">${esc(draft)}</textarea>
+      <textarea id="writing-text" placeholder="${esc(t('writingPh'))}">${esc(draft)}</textarea>
       <div class="row" style="margin-top:12px;">
-        <button class="btn primary" id="check-writing">Check Offline</button>
-        <button class="btn" id="save-draft">Save Draft</button>
+        <button class="btn primary" id="check-writing">${esc(t('checkOffline'))}</button>
+        <button class="btn" id="save-draft">${esc(t('saveDraft'))}</button>
       </div>
       <div id="writing-results" style="margin-top:14px;"></div>
     </div>
@@ -772,7 +851,7 @@ function renderWriting(main) {
   document.getElementById('save-draft').onclick = async () => {
     state.data.writingDrafts.main = area.value;
     await save();
-    document.getElementById('writing-results').innerHTML = '<div class="feedback ok">Draft saved locally.</div>';
+    document.getElementById('writing-results').innerHTML = `<div class="feedback ok">${esc(t('draftSaved'))}</div>`;
   };
 
   document.getElementById('check-writing').onclick = async () => {
@@ -780,25 +859,30 @@ function renderWriting(main) {
     state.data.writingDrafts.main = text;
     await save();
     const matches = [];
-    for (const rule of state.writingRules) {
+    state.writingRules.forEach((rule, index) => {
       const rx = new RegExp(rule.pattern, 'i');
       const m = text.match(rx);
       if (m) {
         const found = m[0];
         const suggested = found.replace(rx, rule.fix);
-        matches.push({ found, fix: suggested, rule: rule.rule, exercise: rule.exercise });
+        matches.push({
+          found,
+          fix: suggested,
+          rule: writingRuleText(index, rule.rule),
+          exercise: rule.exercise
+        });
       }
-    }
+    });
     const res = document.getElementById('writing-results');
     if (!matches.length) {
-      res.innerHTML = '<div class="feedback ok">No targeted rule issues detected! Read it aloud to check flow and punctuation.</div>';
+      res.innerHTML = `<div class="feedback ok">${esc(t('noWritingIssues'))}</div>`;
       return;
     }
     res.innerHTML = matches.map((m, idx) => `
       <div class="card" style="margin-bottom:10px;background:var(--warn-bg);border-color:#f3d2a2;">
-        <div><strong>Found:</strong> "${esc(m.found)}" → <strong>Suggested:</strong> "${esc(m.fix)}"</div>
+        <div><strong>${esc(t('foundLabel'))}</strong> "${esc(m.found)}" → <strong>${esc(t('suggestedLabel'))}</strong> "${esc(m.fix)}"</div>
         <div style="font-size:13px;margin:4px 0 8px;">${esc(m.rule)}</div>
-        <button class="btn small primary add-writing-card" data-idx="${idx}">Add to Smart Review</button>
+        <button class="btn small primary add-writing-card" data-idx="${idx}">${esc(t('addToReview'))}</button>
       </div>
     `).join('');
 
@@ -814,7 +898,7 @@ function renderWriting(main) {
           dueDate: todayKey()
         });
         await save();
-        btn.textContent = 'Added ✓';
+        btn.textContent = t('addedCheck');
         btn.disabled = true;
       };
     });
@@ -824,27 +908,28 @@ function renderWriting(main) {
 function renderSpeaking(main) {
   const u = state.units.find((x) => x.id === (state.selectedUnitId || state.units[0].id)) || state.units[0];
   main.innerHTML = `
-    <h2>Speaking Lab</h2>
-    <p class="subtitle">Shadow UK, US, and Indian tracks at your own pace, record locally, and self-assess.</p>
+    <h2>${esc(t('speakingTitle'))}</h2>
+    <p class="subtitle">${esc(t('speakingSubtitle'))}</p>
+    <div class="howto">${esc(t('helpSpeaking'))}</div>
 
     <div class="card">
-      <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Choose an audio track:</label>
+      <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">${esc(t('chooseTrack'))}</label>
       <select id="speaking-select">
-        ${state.units.map((x) => `<option value="${esc(x.id)}" ${x.id === u.id ? 'selected' : ''}>${esc(x.cefr)} · Unit ${esc(x.code)} (${esc(x.accent)}) · ${esc(x.title)}</option>`).join('')}
+        ${state.units.map((x) => `<option value="${esc(x.id)}" ${x.id === u.id ? 'selected' : ''}>${esc(x.cefr)} · ${esc(x.code)} (${esc(x.accent)}) · ${esc(x.title)}</option>`).join('')}
       </select>
 
       <div class="audio-box" style="margin-top:14px;">
         <audio id="speak-audio" controls src="../${esc(u.audioFile)}"></audio>
         <div class="row">
-          <span style="font-size:12px;color:var(--muted);">Speed:</span>
+          <span style="font-size:12px;color:var(--muted);">${esc(t('speed'))}</span>
           ${[0.75, 0.85, 1.0, 1.15].map((r) => `<button class="btn small spk-rate" data-rate="${r}">${r}x</button>`).join('')}
         </div>
         <div class="transcript">${esc(u.script)}</div>
       </div>
 
-      <p style="margin:14px 0 8px;"><strong>Speaking Challenge:</strong> ${esc(u.speakingPrompt)}</p>
+      <p style="margin:14px 0 8px;"><strong>${esc(t('speakingChallenge'))}</strong> ${esc(u.speakingPrompt)}</p>
       <div class="row">
-        <button class="btn primary" id="spk-rec-btn">Record Your Voice</button>
+        <button class="btn primary" id="spk-rec-btn">${esc(t('recordYourVoice'))}</button>
       </div>
       <div id="spk-rec-area" style="margin-top:10px;"></div>
     </div>
@@ -867,55 +952,54 @@ async function renderProgress(main) {
   const totalCards = Object.keys(state.data.mistakes || {}).length + (state.data.customCards || []).length;
 
   main.innerHTML = `
-    <h2>Progress &amp; Local Backup</h2>
-    <p class="subtitle">All study data stays on your computer. Export JSON backups anytime to move between Windows and macOS.</p>
+    <h2>${esc(t('progressTitle'))}</h2>
+    <p class="subtitle">${esc(t('progressSubtitle'))}</p>
 
     <div class="grid-3">
       <div class="card">
-        <div class="stat-label">Completed Units</div>
+        <div class="stat-label">${esc(t('statCompleted'))}</div>
         <div class="stat-value">${doneCount} / ${state.units.length}</div>
       </div>
       <div class="card">
-        <div class="stat-label">FSRS Cards</div>
+        <div class="stat-label">${esc(t('statCards'))}</div>
         <div class="stat-value">${totalCards}</div>
       </div>
       <div class="card">
-        <div class="stat-label">Study Days</div>
+        <div class="stat-label">${esc(t('statDays'))}</div>
         <div class="stat-value">${Object.keys(state.data.days || {}).length}</div>
       </div>
     </div>
 
     <div class="card">
-      <h3>Backup &amp; Restore</h3>
+      <h3>${esc(t('backupTitle'))}</h3>
       <div class="row">
-        <button class="btn primary" id="export-btn">Export Progress JSON</button>
-        <button class="btn" id="import-btn">Import Progress JSON</button>
+        <button class="btn primary" id="export-btn">${esc(t('exportBtn'))}</button>
+        <button class="btn" id="import-btn">${esc(t('importBtn'))}</button>
       </div>
       <div id="backup-fb" style="margin-top:10px;"></div>
     </div>
 
     <div class="card">
-      <h3>App Info</h3>
-      <p style="font-size:13px;margin:4px 0;"><strong>Version:</strong> ${esc(info.version)}</p>
-      <p style="font-size:13px;margin:4px 0;"><strong>Platform:</strong> ${esc(info.platform)}</p>
-      <p style="font-size:13px;margin:4px 0;word-break:break-all;"><strong>Local data file:</strong> <code>${esc(info.dataPath)}</code></p>
+      <h3>${esc(t('appInfoTitle'))}</h3>
+      <p style="font-size:13px;margin:4px 0;"><strong>${esc(t('versionLabel'))}</strong> ${esc(info.version)}</p>
+      <p style="font-size:13px;margin:4px 0;"><strong>${esc(t('platformLabel'))}</strong> ${esc(info.platform)}</p>
+      <p style="font-size:13px;margin:4px 0;word-break:break-all;"><strong>${esc(t('dataFileLabel'))}</strong> <code>${esc(info.dataPath)}</code></p>
     </div>
   `;
 
   document.getElementById('export-btn').onclick = async () => {
     const res = await window.journeyAPI.exportProgress(state.data);
-    if (res.ok) document.getElementById('backup-fb').innerHTML = `<div class="feedback ok">Backup saved to ${esc(res.filePath)}</div>`;
+    if (res.ok) document.getElementById('backup-fb').innerHTML = `<div class="feedback ok">${esc(t('backupSaved', { path: res.filePath }))}</div>`;
   };
 
   document.getElementById('import-btn').onclick = async () => {
     const res = await window.journeyAPI.importProgress();
     if (res.ok) {
       state.data = res.state;
-      updateBadges();
-      document.getElementById('backup-fb').innerHTML = '<div class="feedback ok">Backup restored successfully!</div>';
-      renderProgress(main);
+      await applyLanguage(state.data.uiLang || 'en');
+      document.getElementById('backup-fb').innerHTML = `<div class="feedback ok">${esc(t('backupRestored'))}</div>`;
     } else if (!res.canceled) {
-      document.getElementById('backup-fb').innerHTML = `<div class="feedback err">Import failed: ${esc(res.error)}</div>`;
+      document.getElementById('backup-fb').innerHTML = `<div class="feedback err">${esc(t('importFailed', { error: res.error }))}</div>`;
     }
   };
 }
@@ -928,14 +1012,19 @@ async function init() {
     };
   });
 
-  const [data, a1Units, packUnits, grammar, writingRules, levelTest, story] = await Promise.all([
+  document.getElementById('lang-select').onchange = async (e) => {
+    await applyLanguage(e.target.value);
+  };
+
+  const [data, a1Units, packUnits, grammar, writingRules, levelTest, story, enBundle] = await Promise.all([
     window.journeyAPI.loadState(),
     window.journeyAPI.loadContent('a1_units.json'),
     window.journeyAPI.loadContent('practice_pack.json'),
     window.journeyAPI.loadContent('grammar_guide.json'),
     window.journeyAPI.loadContent('writing_rules.json'),
     window.journeyAPI.loadContent('level_test.json'),
-    window.journeyAPI.loadContent('story_club.json')
+    window.journeyAPI.loadContent('story_club.json'),
+    window.journeyAPI.loadLocale('en')
   ]);
 
   const normalizedPack = packUnits.map((u) => ({
@@ -949,6 +1038,12 @@ async function init() {
   state.writingRules = writingRules;
   state.levelTest = levelTest;
   state.story = story;
+  state.enBundle = enBundle;
+  state.localeBundle = data.uiLang && data.uiLang !== 'en'
+    ? await window.journeyAPI.loadLocale(data.uiLang)
+    : enBundle;
+
+  updateStaticChrome();
   updateBadges();
   render();
 }
