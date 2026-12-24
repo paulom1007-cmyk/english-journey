@@ -14,7 +14,13 @@ const ALLOWED_CONTENT_FILES = new Set([
   'story_club.json'
 ]);
 
+const ALLOWED_LOCALES = new Set(['en', 'pt', 'es', 'fr', 'de']);
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024; // 5 MB safety cap
+
+function detectSystemLocale() {
+  const raw = String(app.getLocale() || 'en').toLowerCase().split(/[-_]/)[0];
+  return ALLOWED_LOCALES.has(raw) ? raw : 'en';
+}
 
 function stateFilePath() {
   return path.join(app.getPath('userData'), 'journey-progress.json');
@@ -24,6 +30,7 @@ function defaultState() {
   return {
     version: 1,
     createdAt: new Date().toISOString(),
+    uiLang: detectSystemLocale(),
     level: 'A1',
     levelHistory: [],
     days: {},
@@ -44,11 +51,13 @@ function sanitizeState(raw) {
   const base = defaultState();
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
   const level = ['A1', 'A2', 'B1'].includes(raw.level) ? raw.level : 'A1';
+  const uiLang = ALLOWED_LOCALES.has(raw.uiLang) ? raw.uiLang : detectSystemLocale();
   const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
   const arr = (v) => (Array.isArray(v) ? v : []);
   return {
     version: 1,
     createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : base.createdAt,
+    uiLang,
     level,
     levelHistory: arr(raw.levelHistory).slice(-50),
     days: obj(raw.days),
@@ -207,9 +216,16 @@ app.whenReady().then(() => {
     return JSON.parse(fs.readFileSync(full, 'utf-8'));
   });
 
+  ipcMain.handle('journey:loadLocale', (_evt, code) => {
+    const safe = ALLOWED_LOCALES.has(code) ? code : 'en';
+    const full = path.join(__dirname, '..', 'content', 'i18n', `${safe}.json`);
+    return JSON.parse(fs.readFileSync(full, 'utf-8'));
+  });
+
   ipcMain.handle('journey:appInfo', () => ({
     version: app.getVersion(),
     platform: process.platform,
+    systemLocale: detectSystemLocale(),
     dataPath: stateFilePath()
   }));
 
