@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -20,12 +21,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci || npm install
-      - name: Build macOS DMG
+      - run: npm ci
+      - name: Build macOS DMGs (arm64 + x64)
         if: matrix.os == 'macos-latest'
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
-        run: npx electron-builder --mac --publish never
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          npx electron-builder --mac --config.mac.target=dir --arm64 --x64 --publish never
+          for ARCH in arm64 x64; do
+            SRC="dist/mac-${ARCH}"
+            [ "$ARCH" = "x64" ] && SRC="dist/mac"
+            STAGE=$(mktemp -d)
+            cp -R "$SRC/English Journey.app" "$STAGE/"
+            ln -s /Applications "$STAGE/Applications"
+            OUT="dist/English Journey-${VER}-${ARCH}.dmg"
+            [ "$ARCH" = "x64" ] && OUT="dist/English Journey-${VER}.dmg"
+            hdiutil create -volname "English Journey ${VER}" -srcfolder "$STAGE" -ov -format UDZO "$OUT"
+            rm -rf "$STAGE"
+          done
       - name: Build Windows Installer
         if: matrix.os == 'windows-latest'
         run: npx electron-builder --win --publish never
