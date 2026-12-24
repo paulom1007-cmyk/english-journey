@@ -10,9 +10,9 @@
 
 | Platform | Direct Installer | File |
 | :--- | :--- | :--- |
-| **Windows (64-bit)** | [**Download for Windows (.exe)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey.Setup.1.0.1.exe) | `English Journey Setup 1.0.1.exe` |
-| **macOS (Apple Silicon — M1/M2/M3/M4)** | [**Download for Mac Apple Silicon (.dmg)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey-1.0.1-arm64.dmg) | `English Journey-1.0.1-arm64.dmg` |
-| **macOS (Intel)** | [**Download for Mac Intel (.dmg)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey-1.0.1.dmg) | `English Journey-1.0.1.dmg` |
+| **Windows (64-bit)** | [**Download for Windows (.exe)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey.Setup.1.1.0.exe) | `English Journey Setup 1.1.0.exe` |
+| **macOS (Apple Silicon — M1/M2/M3/M4)** | [**Download for Mac Apple Silicon (.dmg)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey-1.1.0-arm64.dmg) | `English Journey-1.1.0-arm64.dmg` |
+| **macOS (Intel)** | [**Download for Mac Intel (.dmg)**](https://github.com/paulom1007-cmyk/english-journey/releases/latest/download/English.Journey-1.1.0.dmg) | `English Journey-1.1.0.dmg` |
 
 Or browse all versions on the **[Releases Page](https://github.com/paulom1007-cmyk/english-journey/releases/latest)**.
 
@@ -36,6 +36,7 @@ Double-click the quick launcher right at the top of the folder:
 Most language apps lock core features behind monthly paywalls, require constant internet access, and trap your study history in the cloud. **English Journey** gives you a complete, self-contained English studio right on your desktop:
 
 - **100% Offline & Private** — Every audio track, grammar card, exercise, and voice recording stays on your machine. Zero telemetry, zero external API calls.
+- **Native Language Support (5 Languages)** — Automatically opens in **English, Português, Español, Français, or Deutsch** based on your OS language (or switch in 1 click). All interface labels, step-by-step exercise instructions, grammar explanations, and Story Club definitions appear in your native language while all audio and exercises stay in authentic English.
 - **Built for Real Progression (A1 → A2 → B1)** — Designed for **20–30 minutes a day** (~2 to 2.5 months of consistent study), taking learners from Beginner foundations to confident Intermediate communication.
 - **Science-Backed Retention (FSRS 6)** — Powered by [`ts-fsrs`](https://github.com/open-spaced-repetition/ts-fsrs), the modern Free Spaced Repetition Scheduler that adapts review intervals to your memory.
 
