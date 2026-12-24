@@ -14,25 +14,36 @@
         <div class="brand-badge">EJ</div>
         <div>
           <h1>English Journey</h1>
-          <span class="brand-sub">Offline · v1.0</span>
+          <span class="brand-sub" id="brand-sub">Offline · v1.1</span>
         </div>
       </div>
 
       <nav class="nav" id="nav">
-        <button class="nav-item active" data-view="today">Today <span class="pill" id="nav-level-pill">A1</span></button>
-        <button class="nav-item" data-view="units">Learning Path <span class="pill" id="nav-units-pill">0/45</span></button>
-        <button class="nav-item" data-view="story">Story Club <span class="pill">4 ch</span></button>
-        <button class="nav-item" data-view="review">Smart Review <span class="pill" id="nav-review-pill">0</span></button>
-        <button class="nav-item" data-view="level">Level Test</button>
-        <button class="nav-item" data-view="grammar">Grammar Guide</button>
-        <button class="nav-item" data-view="writing">Writing Lab</button>
-        <button class="nav-item" data-view="speaking">Speaking Lab</button>
-        <button class="nav-item" data-view="progress">Progress &amp; Backup</button>
+        <button class="nav-item active" data-view="today"><span id="lbl-today">Today</span> <span class="pill" id="nav-level-pill">A1</span></button>
+        <button class="nav-item" data-view="units"><span id="lbl-units">Learning Path</span> <span class="pill" id="nav-units-pill">0/45</span></button>
+        <button class="nav-item" data-view="story"><span id="lbl-story">Story Club</span> <span class="pill">4 ch</span></button>
+        <button class="nav-item" data-view="review"><span id="lbl-review">Smart Review</span> <span class="pill" id="nav-review-pill">0</span></button>
+        <button class="nav-item" data-view="level"><span id="lbl-level">Level Test</span></button>
+        <button class="nav-item" data-view="grammar"><span id="lbl-grammar">Grammar Guide</span></button>
+        <button class="nav-item" data-view="writing"><span id="lbl-writing">Writing Lab</span></button>
+        <button class="nav-item" data-view="speaking"><span id="lbl-speaking">Speaking Lab</span></button>
+        <button class="nav-item" data-view="progress"><span id="lbl-progress">Progress &amp; Backup</span></button>
       </nav>
+
+      <div class="lang-box">
+        <label for="lang-select" id="lbl-lang" style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Interface Language</label>
+        <select id="lang-select" class="lang-select">
+          <option value="en">English</option>
+          <option value="pt">Português</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
 
       <div class="sidebar-footer">
         <div class="offline-dot"></div>
-        <span>100% Offline · Local Data</span>
+        <span id="lbl-offline-footer">100% Offline · Local Data</span>
       </div>
     </aside>
 
